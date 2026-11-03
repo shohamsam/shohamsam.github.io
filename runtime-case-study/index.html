@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./compare-viewer.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -196,12 +197,12 @@ a:hover { color: #0d3ea8; }
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; align-items: start;">
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca;">Before</span>
-        <div onClick="{{ zoom }}" style="border-radius: 10px; overflow: hidden; width: 94%; box-shadow: 0 1px 2px rgba(13,17,23,0.05), 0 8px 20px -10px rgba(13,17,23,0.12); filter: grayscale(30%) saturate(0.9); cursor: zoom-in;"><img src="assets/crop/config-merged-before.png" alt="Before: configuration and terminal command merged" style="width: 100%; display: block;"></div>
+        <div data-compare="setup-pair" data-compare-index="0" tabindex="0" role="button" aria-label="Open before and after: before" style="border-radius: 10px; overflow: hidden; width: 94%; box-shadow: 0 1px 2px rgba(13,17,23,0.05), 0 8px 20px -10px rgba(13,17,23,0.12); filter: grayscale(30%) saturate(0.9); cursor: zoom-in;"><img src="assets/crop/config-merged-before.png" alt="Before: configuration and terminal command merged" style="width: 100%; display: block;"></div>
         <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b7280;">Everything at once: config, tokens, and the install command in one drawer — information overload with no clear starting point.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <span style="align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; background: #f0fdf4; color: #14532d; border: 1px solid #bbf7d0;">After</span>
-        <div onClick="{{ zoom }}" style="border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,128,61,0.14), 0 1px 2px rgba(13,17,23,0.06), 0 12px 28px -8px rgba(13,17,23,0.16), 0 32px 64px -16px rgba(13,17,23,0.2); cursor: zoom-in;"><img src="assets/Run Runtime Installation.png" alt="After: Run is its own phase" style="width: 100%; display: block;"></div>
+        <div data-compare="setup-pair" data-compare-index="2" tabindex="0" role="button" aria-label="Open before and after: after" style="border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(21,128,61,0.14), 0 1px 2px rgba(13,17,23,0.06), 0 12px 28px -8px rgba(13,17,23,0.16), 0 32px 64px -16px rgba(13,17,23,0.2); cursor: zoom-in;"><img src="assets/Run Runtime Installation.png" alt="After: Run is its own phase" style="width: 100%; display: block;"></div>
         <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b7280;">Configure in the UI, then Run in the terminal — two phases, one job each.</p>
       </div>
     </div>
