@@ -22,6 +22,7 @@
   var GROUPS = {
     'setup-pair': {
       title: 'Setup and execution',
+      ratio: '4 / 3', // all three screens share one frame so nothing shifts between them
       slides: [
         {
           side: 'before',
@@ -40,7 +41,7 @@
         {
           side: 'after',
           label: 'After \u00b7 Configure',
-          src: 'assets/Configure.png',
+          src: 'assets/Configure-1440.png',
           alt: 'After, step 1: Configure the runtime values and generate the API key',
           heading: 'What changed: Configure',
           notes: [
@@ -57,7 +58,6 @@
           alt: 'After, step 2: Run is its own phase',
           heading: 'What changed: Run',
           notes: [
-            { x: 53.5, y: 28.3, text: 'Configure is finished before this screen. The stepper makes the handoff explicit: set up in the UI, then run in the terminal.', answers: [5] },
             { x: 89.0, y: 16.6, text: 'A plain explanation comes first: the command already includes the name, namespace and API key you provided. Copy it and run it in your terminal.', answers: [3] },
             { x: 90.3, y: 42.8, text: 'The command is formatted for readability, with one clear Copy action.', answers: [3, 4] },
             { x: 42.4, y: 34.8, text: 'Once the command runs, Codefresh detects it and advances automatically.', answers: [5] }
@@ -176,7 +176,23 @@
   }
 
   function figureHtml(slide) {
-    return '<div class="cmp-stage"><div class="cmp-wrap"><img class="cmp-img ' + slide.side + '" src="' + esc(slide.src) + '" alt="' + esc(slide.alt || '') + '" draggable="false">' + pinsHtml(slide) + '</div></div>';
+    var ratio = GROUPS[st.group].ratio;
+    var style = ratio ? ' style="aspect-ratio:' + ratio + ';object-fit:fill"' : '';
+    return '<div class="cmp-stage"><div class="cmp-wrap"><img class="cmp-img ' + slide.side + '" src="' + esc(slide.src) + '" alt="' + esc(slide.alt || '') + '" draggable="false" decoding="sync"' + style + '>' + pinsHtml(slide) + '</div></div>';
+  }
+
+  // Load and decode an image before it is shown, so the swap never flashes a half-loaded picture.
+  var decoded = {};
+  function ready(src) {
+    if (!decoded[src]) {
+      decoded[src] = new Promise(function (resolve) {
+        var im = new Image();
+        im.src = src;
+        if (im.decode) im.decode().then(resolve, resolve);
+        else { im.onload = resolve; im.onerror = resolve; }
+      });
+    }
+    return decoded[src];
   }
 
   function panelHtml(slide) {
@@ -235,9 +251,13 @@
     var g = GROUPS[st.group];
     var next = Math.max(0, Math.min(g.slides.length - 1, st.i + delta));
     if (next === st.i) return;
-    st.i = next;
-    render();
-    refocus('[data-act="' + (delta > 0 ? 'next' : 'prev') + '"]');
+    var token = st;
+    ready(g.slides[next].src).then(function () {
+      if (st !== token) return; // closed or reopened while loading
+      st.i = next;
+      render();
+      refocus('[data-act="' + (delta > 0 ? 'next' : 'prev') + '"]');
+    });
   }
 
   function refocus(sel) {
@@ -265,7 +285,7 @@
     root.setAttribute('aria-modal', 'true');
     document.body.appendChild(root);
     document.documentElement.style.overflow = 'hidden';
-    g.slides.forEach(function (s) { var im = new Image(); im.src = s.src; });
+    g.slides.forEach(function (s) { ready(s.src); });
     render();
   }
 
