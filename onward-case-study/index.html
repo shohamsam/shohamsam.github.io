@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onward - Shoham Samuel</title>
+<meta name="description" content="Onward: a mobile job tracker I designed and directed AI agents to build. Case study by Shoham Samuel.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0d1117; --ink-2: #3d4550; --ink-3: #6b7280; --rule: #e5e7eb;
+    --bg: #ffffff; --bg-warm: #fafaf9; --bg-gray: #f6f6f6; --accent: #7673fe; --accent-ink: #4b45c6;
+    --f-serif: 'Instrument Serif', Georgia, serif; --f-sans: 'Inter', system-ui, sans-serif;
+  }
+  html { scroll-padding-top: 76px; }
+  body { font-family: var(--f-sans); color: var(--ink); background: var(--bg); line-height: 1.6; overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  img, video { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 48px; height: 60px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 13px; line-height: 60px; color: var(--ink-3); white-space: nowrap; display: block; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-name { font-size: 14px; font-weight: 600; }
+
+  /* Hero */
+  .hero { margin-top: 60px; background: linear-gradient(171deg, #4b45c6 0%, #5f5bd8 72%, #c9c8f5 100%); min-height: 560px; display: flex; align-items: center; padding: 80px 120px; position: relative; overflow: hidden; }
+  .hero-text { flex: 0 0 500px; position: relative; z-index: 2; }
+  .hero-mark { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 32px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+  .hero-title { font-family: var(--f-serif); font-size: clamp(38px, 4.4vw, 60px); color: #fff; line-height: 1.1; font-weight: 400; margin-bottom: 16px; }
+  .hero-sub { font-size: clamp(17px, 1.5vw, 20px); color: #fff; line-height: 1.5; max-width: 440px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; margin-top: 36px; border-radius: 99px; background: #fff; color: #3a349f; font-size: 17px; font-weight: 600; box-shadow: 0 10px 28px -8px rgba(20,16,80,.5); transition: transform .2s; }
+  .hero-cta:hover { transform: translateY(-2px); }
+  .hero-cta:focus-visible { outline-color: #fff; border-radius: 99px; }
+  .hero-phones { position: absolute; right: 6%; top: 56px; display: flex; gap: 28px; align-items: flex-start; }
+  .hero-phones .phone { width: 236px; }
+  .hero-phones .phone:nth-child(2) { margin-top: 64px; }
+  .hero-meta { padding: 32px 120px; display: flex; flex-wrap: wrap; gap: 32px 48px; border-bottom: 1px solid var(--rule); }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-label, .section-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+  .meta-label { letter-spacing: .1em; }
+  .meta-value { font-size: 14px; color: var(--ink-2); }
+  .meta-value a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Content */
+  .content { max-width: 740px; margin: 0 auto; padding: 80px 24px; }
+  h2 { font-size: clamp(28px, 3.2vw, 36px); font-weight: 600; line-height: 1.2; color: var(--ink); }
+  h3 { font-size: 20px; font-weight: 600; line-height: 1.3; color: var(--ink); margin: 48px 0 12px; }
+  p, li { font-size: 17px; color: var(--ink-2); line-height: 1.75; }
+  p { margin-bottom: 16px; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  .section { margin-bottom: 64px; }
+  .section > .section-label { margin-bottom: 16px; }
+  .section > h2 { margin-bottom: 20px; }
+  .closing { font-family: var(--f-serif); font-style: italic; font-size: 28px; line-height: 1.35; color: var(--ink); }
+  .wide { margin-left: -120px; margin-right: -120px; }
+  figure { margin: 32px 0 0; }
+  figcaption { font-size: 13px; color: var(--ink-3); text-align: center; padding-top: 12px; line-height: 1.5; }
+
+  .shiftmap { margin-top: 40px; }
+  .shiftmap svg { display: block; width: 100%; height: auto; }
+  .shiftmap text { font-family: var(--f-sans); }
+  .sm-a { font-size: 22px; font-weight: 600; fill: #3a349f; } .sm-b { font-size: 22px; font-weight: 600; fill: #fff; }
+  .sm-line path { stroke: rgba(255,255,255,.35); stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .sm-cap { font-size: 15px; font-weight: 600; fill: var(--ink); } .sm-sub { font-size: 13px; fill: var(--ink-3); }
+  .values { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 40px; }
+  .value { border-radius: 16px; padding: 24px; display: flex; flex-direction: column; min-height: 224px; }
+  .v1 { background: #efedfc; } .v2 { background: #dcebf8; } .v3 { background: #f5dcf1; }
+  .v-pic { flex: 1; display: flex; align-items: center; margin-bottom: 20px; } .v-pic svg { width: 120px; height: 84px; }
+  .value b { font-size: 16px; font-weight: 600; color: var(--ink); } .value > span { font-size: 14px; line-height: 1.5; color: var(--ink-2); min-height: 3em; }
+
+  /* Design system */
+  .shot { border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 44px -24px rgba(13,17,23,.35); }
+  .shot img { width: 100%; height: auto; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 48px; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; background: #efedfc; border-radius: 16px; padding: 24px; font-size: 14px; line-height: 1.55; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-ink); color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+  .steps b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 6px; line-height: 1.35; }
+  .tokens { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .chain { background: #f5f7fa; border-radius: 16px; padding: 32px; display: grid; gap: 14px; align-content: center; justify-items: center; text-align: center; }
+  .chain code, .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .chain code { font-size: 14px; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; }
+  .chain .sw { width: 28px; height: 28px; border-radius: 8px; } .chain .down { color: var(--ink-3); line-height: 1; }
+  .chain small { display: block; font: 400 13px/1.4 var(--f-sans); color: var(--ink-3); margin-bottom: 4px; }
+  .chip-live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 14px; background: #cce6cc; color: #005810; font-size: 15px; font-weight: 600; } .chip-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .code { background: #0d1117; color: #c9d1d9; border-radius: 16px; padding: 32px; font-size: 14px; line-height: 1.75; overflow-x: auto; white-space: pre; } .code em { font-style: normal; color: #bbb7ec; } .code s { text-decoration: none; color: #8b949e; }
+  .stats.stats--4 { grid-template-columns: repeat(4, 1fr); }
+  .sb { display: flex; align-items: center; gap: 20px; margin-top: 32px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 16px; transition: border-color .2s; } .sb:hover { border-color: var(--accent); }
+  .sb-mark { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #ff4785; color: #fff; display: grid; place-items: center; font-weight: 600; }
+  .sb b { display: block; font-size: 17px; color: var(--ink); font-weight: 600; } .sb span span { font-size: 14px; color: var(--ink-3); } .sb svg { margin-left: auto; flex: none; }
+
+  .parts { display: grid; gap: 64px; margin: 56px 0 72px; }
+  .part { display: grid; grid-template-columns: 353px minmax(0,1fr); gap: 48px; align-items: center; }
+  .part:nth-child(even) { grid-template-columns: minmax(0,1fr) 353px; } .part:nth-child(even) figure { order: 2; }
+  .part figure { margin: 0; } .part img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 44px -18px rgba(13,17,23,.28), 0 0 0 1px rgba(13,17,23,.05); }
+  .part h3 { margin-top: 0; }
+  .part:only-child { margin-bottom: 0; } .parts:has(.part:only-child) { margin-bottom: 0; }
+
+  /* Agents */
+  .agents { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+  .agents li { border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  .agents b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+
+  /* Collapsible sections */
+  .chapters-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; }
+  .chapters-bar p { font-size: 14px; margin: 0; color: var(--ink-3); }
+  .toggle-all { flex: none; min-height: 40px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 99px; background: #fff; font: 500 14px/1 var(--f-sans); color: var(--ink); cursor: pointer; }
+  .toggle-all:hover { border-color: var(--ink-3); }
+  details.chapter { border-top: 1px solid var(--rule); }
+  details.chapter:last-of-type { border-bottom: 1px solid var(--rule); }
+  details.chapter > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) 40px; gap: 4px 24px; align-items: center; padding: 28px 0; }
+  details.chapter > summary::-webkit-details-marker { display: none; }
+  summary h2 { grid-column: 1; }
+  summary .sign { grid-column: 2; grid-row: 1; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+  summary .sign::before { content: ""; width: 9px; height: 9px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  details[open] > summary .sign::before { transform: translateY(2px) rotate(225deg); }
+  summary:hover .sign { background: var(--bg-gray); border-color: var(--ink-3); }
+  .chapter-body { padding: 0 0 72px; }
+  .chapter-body > h3:first-child { margin-top: 8px; }
+
+  /* Phone screens and clips */
+  .phone { border: 7px solid #0d1117; border-radius: 34px; overflow: hidden; background: #f5f7fa; box-shadow: 0 18px 44px -18px rgba(13,17,23,.45); aspect-ratio: 393 / 852; }
+  .phone--rec { aspect-ratio: 720 / 1558; }
+  .phone img, .phone video { width: 100%; height: 100%; object-fit: cover; }
+  .phones { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 28px; justify-content: center; max-width: calc(var(--n, 3) * 250px); margin-left: auto; margin-right: auto; }
+  .phones figure { margin: 0; }
+  .wide > .phones { --n: 4; max-width: none; }
+  .clip { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 40px; }
+  .clip-text h3 { margin-top: 0; }
+  .clip-ctl { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 40px; padding: 0 18px 0 14px; border: 1px solid var(--rule); border-radius: 99px; background: #fff; font: 500 14px/1 var(--f-sans); color: var(--ink); cursor: pointer; }
+  .clip-ctl svg { width: 14px; height: 14px; fill: currentColor; }
+  .clip-ctl:hover { border-color: var(--ink-3); }
+  [data-zoom] { cursor: zoom-in; }
+
+  /* Shift and flow diagrams */
+  .shift { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; padding: 36px 24px; margin: 32px 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg-warm); list-style: none; }
+  .shift li { font-family: var(--f-serif); font-style: italic; font-size: 28px; line-height: 1.2; color: var(--ink-3); display: flex; align-items: center; gap: 16px; }
+  .shift li:last-child { color: var(--accent-ink); }
+  .shift li + li::before { content: "\2192"; content: "\2192" / ""; font-family: var(--f-sans); font-style: normal; font-size: 18px; color: var(--ink-3); }
+  .flow { list-style: none; counter-reset: f; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 20px; padding: 32px; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg-warm); margin-top: 32px; }
+  .flow li { counter-increment: f; font-size: 14px; line-height: 1.5; position: relative; }
+  .flow li::before { content: counter(f); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1.5px solid #c9c8f5; color: var(--accent-ink); font-size: 14px; font-weight: 600; margin-bottom: 12px; position: relative; z-index: 1; }
+  .flow li:not(:last-child)::after { content: ""; position: absolute; left: 40px; right: -14px; top: 15px; border-top: 1.5px solid #c9c8f5; }
+  .flow .me::before { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+  .flow b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .flow span { display: block; color: var(--ink-3); font-size: 13px; }
+  .flow-key { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; font-size: 13px; color: var(--ink-3); margin-top: 12px; }
+  .flow-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; border: 1.5px solid #c9c8f5; }
+  .flow-key .me i { background: var(--accent-ink); border-color: var(--accent-ink); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 32px 0 0; padding: 36px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stats--end { border: 0; padding: 0; }
+  .stats strong { display: block; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: 52px; line-height: 1.1; color: var(--accent); }
+  .stats span { display: block; font-size: 15px; line-height: 1.5; color: var(--ink-2); margin-top: 8px; }
+  .rows { margin-top: 8px; }
+  .rows div { display: grid; grid-template-columns: 4fr 8fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.6; }
+  .rows dt { color: var(--ink); font-weight: 600; } .rows dd { color: var(--ink-2); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .pair figure { margin: 32px 0 0; }
+  .tile { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #f5f7fa; }
+  .tile img { width: 100%; }
+  .tile--flat img { height: auto; }
+  .tile--card { aspect-ratio: 366 / 352; } .tile--card img { height: 100%; object-fit: cover; object-position: center top; }
+  .tile--zone { aspect-ratio: 296 / 347; } .tile--zone img { height: 100%; object-fit: cover; object-position: center bottom; }
+  .tile.crop { aspect-ratio: 346 / 420; } .tile.crop img { height: 100%; object-fit: cover; object-position: left top; }
+  .stages { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px; }
+  .stages figure { margin: 32px 0 0; }
+  .tried { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 28px; opacity: .62; transition: opacity .2s; }
+  .tried:hover, .tried:focus-within { opacity: 1; }
+  .tried figure { margin: 0; } .tried figcaption { font-size: 12px; }
+  .quote { text-wrap: balance; font-family: var(--f-serif); font-style: italic; font-size: 26px; line-height: 1.3; color: var(--ink); margin: 28px 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 99px; font-size: 15px; font-weight: 500; border: 1px solid var(--rule); }
+  .btn--primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .btn:hover { opacity: .85; }
+  .fine { font-size: 13px; color: var(--ink-3); margin-top: 24px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 24px 48px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--ink-3); }
+  .footer-links { display: flex; gap: 24px; } .footer-links a:hover { color: var(--ink); }
+
+  #lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(10,10,12,.97); cursor: zoom-out; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px; padding: 4vh 4vw; overflow: auto; }
+  #lightbox[hidden] { display: none; }
+  #lightbox-stage { flex: none; text-align: center; }
+  #lightbox-stage img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 6px; margin: 0 auto; }
+  #lightbox-cap { color: rgba(255,255,255,.8); font-size: 14px; max-width: 640px; text-align: center; }
+  #lightbox-nav { display: none; align-items: center; gap: 16px; color: #fff; font-size: 14px; cursor: default; }
+  #lightbox.has-nav #lightbox-nav { display: flex; }
+  #lightbox-nav button { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: none; color: #fff; font-size: 18px; cursor: pointer; }
+  #lightbox-nav button:hover { background: rgba(255,255,255,.15); }
+  #lightbox-count { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 1040px) {
+    .wide { margin-left: 0; margin-right: 0; }
+    .flow { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 28px; }
+    .flow li:nth-child(3)::after { display: none; }
+    .stages { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 64px 40px; } .hero-meta { padding: 32px 40px; }
+    .hero-text { flex-basis: 400px; } .hero-phones { right: -40px; } .hero-phones .phone { width: 200px; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; gap: 24px; }
+    .nav-links { overflow-x: auto; scrollbar-width: none; gap: 20px; -webkit-mask: linear-gradient(90deg,#000 calc(100% - 24px),transparent); mask: linear-gradient(90deg,#000 calc(100% - 24px),transparent); padding-right: 24px; } .nav-links::-webkit-scrollbar { display: none; }
+    .part, .part:nth-child(even) { grid-template-columns: 1fr; gap: 20px; } .part:nth-child(even) figure { order: 0; } .part figure { max-width: 353px; }
+    .values, .steps, .tokens { grid-template-columns: 1fr; } .value, .value > span { min-height: 0; } .agents { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .chain, .code { padding: 24px; } .code { font-size: 12px; } .stats.stats--4 { grid-template-columns: 1fr 1fr; }
+    .sm-a, .sm-b { font-size: 30px; } .sm-cap { font-size: 24px; } .sm-sub { display: none; }
+    .hero { flex-direction: column; align-items: flex-start; padding: 48px 24px 0; gap: 40px; min-height: 0; }
+    .hero-text { flex: none; width: 100%; }
+    .hero-phones { position: static; align-self: center; gap: 16px; height: 300px; overflow: hidden; }
+    .hero-phones .phone { width: min(150px, 41vw); flex: none; } .hero-phones .phone:nth-child(2) { margin-top: 24px; }
+    .hero-meta { padding: 28px 24px; } .content { padding: 56px 24px; }
+    .wide > .phones, .phones { --n: 2 !important; gap: 20px 14px; }
+    .phone { border-width: 5px; border-radius: 26px; }
+    .clip { grid-template-columns: 1fr; gap: 24px; } .clip > .phone { width: min(260px, 78%); margin: 0 auto; }
+    .flow { grid-template-columns: 1fr; padding: 24px; row-gap: 18px; }
+    .flow li { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; } .flow li::before { grid-row: 1 / span 2; margin: 0; }
+    .flow li:not(:last-child)::after { left: 15px; right: auto; top: 36px; bottom: -16px; border-top: 0; border-left: 1.5px solid #c9c8f5; }
+    .stats { grid-template-columns: 1fr; gap: 24px; padding: 28px 0; }
+    .rows div { grid-template-columns: 1fr; gap: 2px; }
+    .pair { grid-template-columns: 1fr; gap: 0; } .stages, .tried { grid-template-columns: 1fr 1fr; }
+    details.chapter > summary { padding: 22px 0; gap: 4px 16px; }
+    .chapters-bar { align-items: flex-start; flex-direction: column; }
+    .shift li { font-size: 24px; } .closing { font-size: 24px; }
+    footer { padding: 24px; flex-wrap: wrap; gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media print { nav, .toggle-all, .clip-ctl { display: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="../">Works</a>
+  <ul class="nav-links">
+    <li><a href="#system">Design system</a></li>
+    <li><a href="#pipeline">Agents</a></li>
+    <li><a href="#add-a-step">Add a step</a></li>
+    <li><a href="#card">The card</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#onboarding">Onboarding</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <img class="hero-mark" src="images/onward-icon.png" alt="Onward app icon">
+    <h1 class="hero-title">Building a product with AI agents</h1>
+    <p class="hero-sub">Onward, a mobile job tracker I designed and directed AI agents to build</p>
+    <a class="hero-cta" href="https://shohamsam.github.io/onward/" target="_blank" rel="noopener">Try the app yourself <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </div>
+  <div class="hero-phones" aria-hidden="true">
+    <div class="phone"><img src="images/stack.webp" alt=""></div>
+    <div class="phone"><img src="images/dashboard.webp" alt=""></div>
+  </div>
+</header>
+
+<div class="hero-meta">
+  <div class="meta-item"><span class="meta-label">Product</span><span class="meta-value">Onward, a personal project</span></div>
+  <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Product designer, PM, AI builder, design system owner</span></div>
+  <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Me and six AI agents</span></div>
+  <div class="meta-item"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+
+<main class="content">
+
+  <section class="section">
+    <h2>I designed and decided. Agents built.</h2>
+    <p>I needed a job tracker for my own search, so I built one and ran it like a product. I wrote the spec, drew the design system by hand, and made every product and design decision.</p>
+    <p>AI agents proposed, built and checked the work. That only held together once the design system was something they could read instead of guess.</p>
+    <figure class="shiftmap">
+      <svg viewBox="0 0 740 292" role="img" aria-labelledby="sm-t sm-d">
+        <title id="sm-t">How the work moved from Figma to Claude Code</title>
+        <desc id="sm-d">At the start most of the work is in Figma and a little is in Claude Code. The balance gradually flips, and by the end almost all of it is in Claude Code, built on the foundations drawn in Figma.</desc>
+        <path d="M0 0H740V196C560 188 480 150 370 100S150 34 0 28Z" fill="#4b45c6"/>
+        <path d="M0 28C150 34 260 50 370 100S560 188 740 196V220H0Z" fill="#e3e1fb"/>
+        <text x="24" y="196" class="sm-a">Figma</text>
+        <text x="716" y="42" text-anchor="end" class="sm-b">Claude Code</text>
+        <g class="sm-line"><path d="M124 0V220M370 0V220M616 0V220"/></g>
+        <g class="sm-cap" text-anchor="middle"><text x="124" y="248">Foundations</text><text x="370" y="248">Components</text><text x="616" y="248">Features</text></g>
+        <g class="sm-sub" text-anchor="middle"><text x="124" y="270">drawn by hand</text><text x="370" y="270">rebuilt in code, one by one</text><text x="616" y="270">designed and built in code</text></g>
+      </svg>
+      <figcaption>I could lean on Claude Code more and more because the Figma foundations were there first. An illustration, not a measurement.</figcaption>
+    </figure>
+    <div class="values">
+      <div class="value v1"><div class="v-pic" aria-hidden="true"><svg viewBox="36 0 84 84" preserveAspectRatio="xMinYMid"><rect x="38" y="4" width="44" height="80" rx="9" fill="#fff" stroke="#bbb7ec" stroke-width="2"/><rect x="45" y="30" width="30" height="24" rx="5" fill="#e3e1fb"/><circle cx="72" cy="68" r="7" fill="#7867cf"/><circle cx="72" cy="68" r="13" fill="none" stroke="#7867cf" stroke-width="1.5" opacity=".45"/></svg></div><b>Phone first</b><span>Fast with one hand</span></div>
+      <div class="value v2"><div class="v-pic" aria-hidden="true"><svg viewBox="8 0 112 84" preserveAspectRatio="xMinYMid"><g fill="#3f86c9"><rect x="8" y="38" width="18" height="8" rx="4"/><rect x="30" y="38" width="18" height="8" rx="4"/><rect x="52" y="38" width="18" height="8" rx="4"/></g><g fill="#fff"><rect x="74" y="38" width="18" height="8" rx="4"/><rect x="96" y="38" width="18" height="8" rx="4"/></g></svg></div><b>Progress you can see</b><span>Every hiring step on the card</span></div>
+      <div class="value v3"><div class="v-pic" aria-hidden="true"><svg viewBox="36 0 84 84" preserveAspectRatio="xMinYMid"><rect x="38" y="4" width="44" height="80" rx="9" fill="#fff" stroke="#e3a9db" stroke-width="2"/><path d="M60 57C50 49 47 44 47 38.5a6.6 6.6 0 0 1 13-2.2 6.6 6.6 0 0 1 13 2.2C73 44 70 49 60 57Z" fill="#b24fa6"/><path d="M53 74h14" stroke="#e3a9db" stroke-width="3" stroke-linecap="round"/></svg></div><b>Kind at hard moments</b><span>Gentle words after a rejection</span></div>
+    </div>
+  </section>
+
+  <div class="chapters-bar">
+    <p>Open the parts you want to go into.</p>
+    <button type="button" class="toggle-all" id="toggle-all">Expand all</button>
+  </div>
+
+  <!-- Principle -->
+  <details class="chapter" id="principle" open>
+    <summary><h2>Why agents needed a system</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>My first AI-built screens drifted into two half-built visual directions, both guessed from screenshots. More feedback didn't fix it. A system the agents could read did.</p>
+      <ul class="shift" aria-label="The source of truth moved from Figma, through tokens, to the code and Storybook">
+        <li>Figma</li><li>Tokens</li><li>Code and Storybook</li>
+      </ul>
+      <p>The source of truth moved with it. I started in Figma. Now the built app, its tokens and the written decisions are the truth, because that is what agents read reliably.</p>
+    </div>
+  </details>
+
+  <!-- System -->
+  <details class="chapter" id="system">
+    <summary><h2>The design system</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>I laid out the tokens and components by hand in Figma first, so the decisions came from a designer and not from generated output.</p>
+      <div class="wide" data-gallery>
+        <figure><div class="shot"><img data-zoom src="images/figma-foundations-full.webp" width="1860" height="1166" alt="The Figma foundations page: color ramps, semantic roles, spacing, radius and type styles" loading="lazy"></div><figcaption>Foundations: raw colors, semantic roles, spacing, radius and type</figcaption></figure>
+        <figure><div class="shot"><img data-zoom src="images/figma-components-full.webp" width="1860" height="1166" alt="The Figma components page: Signal Chip, Progress bar, Bottom Nav, Toast and others, with the Card beside them" loading="lazy"></div><figcaption>Components: from the smallest chip to the full card</figcaption></figure>
+      </div>
+      <div class="wide">
+        <ol class="steps">
+          <li><b>Draw the foundations</b>Color, spacing, radius and type in Figma. Small parts first, then the card.</li>
+          <li><b>Split into tickets</b>Claude turned the system into small Linear tickets, each with its own spec.</li>
+          <li><b>Build one at a time</b>Each ticket became a React component, with a Storybook story per state.</li>
+          <li><b>Check and write it down</b>Every correction went into a log, so it stayed fixed.</li>
+        </ol>
+        <figure data-gallery><div class="shot"><img data-zoom src="images/linear.webp" width="1860" height="1168" alt="The Linear project: one ticket per atom, molecule and screen, with the expanded card split into sections" loading="lazy"></div><figcaption>The tickets in Linear, each labeled as an atom, molecule or screen</figcaption></figure>
+        <div class="tokens">
+          <div class="chain">
+            <code><i class="sw" style="background:#cce6cc"></i><span><small>Raw value</small>status-matched-300</span></code>
+            <span class="down" aria-hidden="true">&darr;</span>
+            <code><span><small>What it's for</small>color-status-matched-bg</span></code>
+            <span class="down" aria-hidden="true">&darr;</span>
+            <span class="chip-live">Matched</span>
+          </div>
+          <pre class="code" tabindex="0" aria-label="Code from the Signal Chip component"><s>/* SignalChip.module.css */</s>
+.chip {
+  border-radius: <em>var(--radius-chip)</em>;
+  gap: <em>var(--spacing-inline-gap)</em>;
+}
+.chip[data-state='matched'] {
+  background: <em>var(--color-status-matched-bg)</em>;
+  color: <em>var(--color-status-matched-text)</em>;
+}</pre>
+        </div>
+        <div class="stats stats--4">
+          <div><strong>49</strong><span>components in code</span></div>
+          <div><strong>64</strong><span>color tokens named by purpose</span></div>
+          <div><strong>12</strong><span>type styles across the app</span></div>
+          <div><strong>0</strong><span>hardcoded colors in component styles</span></div>
+        </div>
+        <a class="sb" href="https://shohamsam.github.io/onward-storybook/" target="_blank" rel="noopener"><span class="sb-mark" aria-hidden="true">S</span><span><b>See the components in Storybook</b><span>Every state, with made-up data</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </details>
+
+  <!-- Pipeline -->
+  <details class="chapter" id="pipeline" open>
+    <summary><h2>Six agents, one flow</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>I set up six agents, each with one job. None of them approves its own work, and every decision comes back to me.</p>
+      <ul class="agents">
+        <li><b>UX designer</b>Draws the flow and every screen state</li>
+        <li><b>UI designer</b>Looks after type, color and spacing</li>
+        <li><b>UX writer</b>Proposes the words</li>
+        <li><b>Front-end builder</b>Builds it from the design system</li>
+        <li><b>QA tester</b>Tries to break it</li>
+        <li><b>UX reviewer</b>Compares it with what I decided</li>
+      </ul>
+      <div class="wide">
+        <ol class="flow">
+          <li class="me"><b>Brief</b><span>Goal, scope and decisions already made</span></li>
+          <li><b>Design and copy</b><span>UX designer, UI designer, UX writer</span></li>
+          <li><b>Build</b><span>Front-end builder</span></li>
+          <li><b>Attack</b><span>QA tester, UX reviewer</span></li>
+          <li class="me"><b>Phone check</b><span>My thumb, my keyboard</span></li>
+          <li class="me"><b>Publish</b><span>Only on my OK</span></li>
+        </ol>
+        <p class="flow-key"><span class="me"><i></i>Mine</span><span><i></i>Agents</span></p>
+      </div>
+      <div class="clip">
+        <div class="phone phone--rec"><video src="images/sheet-bug.mp4" poster="images/sheet-bug.webp" muted loop playsinline preload="none" aria-label="Screen recording: tapping the note field throws the whole sheet off the top of the screen, then it drops back"></video></div>
+        <div class="clip-text"><h3>Why the last check is in my hand</h3><p>I tapped the note field and the whole sheet flew off the screen. The agents test without a real keyboard, so they never saw it. I recorded it on my phone and sent it back. It took three recordings and three fixes.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Add a step -->
+  <details class="chapter" id="add-a-step">
+    <summary><h2>Add a step: brain dump first</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>You just hung up with HR. They listed the hiring steps and you want them in now. A form that adds one step at a time is tiresome, and it asks for dates nobody has given you yet.</p>
+      <p>So there is one field. You write what you remember, and the app splits it into steps on the phone. Suggestion chips fill the field when tapped.</p>
+      <figure><div class="phones" style="--n:3" data-gallery>
+        <figure><div class="phone"><img data-zoom src="images/step-empty.webp" alt="Add a step sheet with one empty field and suggestion chips" loading="lazy"></div><figcaption>One field</figcaption></figure>
+        <figure><div class="phone"><img data-zoom src="images/step-text.webp" alt="Three steps typed in one sentence, with the line: 3 steps found, dates can wait" loading="lazy"></div><figcaption>Found as you type</figcaption></figure>
+        <figure><div class="phone"><img data-zoom src="images/step-review.webp" alt="Check your steps: a list of three steps, each with Add date and remove" loading="lazy"></div><figcaption>You approve the list</figcaption></figure>
+      </div></figure>
+      <h3>The review step is a trust decision</h3>
+      <p>The system does the parsing, but nothing is saved until you approve the list. Steps without a date are saved as planned and marked done later, and adding steps can be undone.</p>
+      <div class="clip">
+        <div class="phone"><video src="images/addstep.mp4?v=2" poster="images/step-empty.webp" muted loop playsinline preload="none" aria-label="Typing three steps, reviewing them and saving"></video></div>
+        <div class="clip-text"><h3>The whole flow</h3><p>The chips, spacing and type all come from the tokens, so a new screen looks like the rest of the app.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Card -->
+  <details class="chapter" id="card">
+    <summary><h2>The card: a little more love</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>I told the UI designer agent the card was "super technical" and needed a splash of color. One limit: no color taken from company logos, which are found automatically and unreliable.</p>
+      <p>It came back with four directions and a combination. I took the combination, then chose color by stage over the single purple it recommended.</p>
+      <div data-gallery>
+      <div class="pair">
+        <figure><div class="tile tile--card"><img data-zoom src="images/dir-a.webp" alt="The old card: mostly gray with one thin purple segment" loading="lazy"></div><figcaption>Before</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-assignment.webp" alt="The new card: a teal tint for home assignment, a stage icon and a filled progress bar" loading="lazy"></div><figcaption>Now</figcaption></figure>
+      </div>
+      <div class="tried">
+        <figure><div class="tile tile--card"><img data-zoom src="images/dir-b.webp" alt="Direction B: a purple header band" loading="lazy"></div><figcaption>Warmer accent</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/dir-c.webp" alt="Direction C: a stage-colored top edge" loading="lazy"></div><figcaption>Color edge</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/dir-d.webp" alt="Direction D: a stage icon and a friendly line" loading="lazy"></div><figcaption>Small delight</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/dir-e.webp" alt="Direction E: icon, count and tint in one purple" loading="lazy"></div><figcaption>The combination</figcaption></figure>
+      </div>
+      </div>
+      <h3>Each stage has a color</h3>
+      <p>The tint, the icon and the bar all follow where you are in the process. The bar now fills up to the current step instead of marking only that step. Later, the Dashboard took the same palette.</p>
+      <div class="wide stages" data-gallery>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-applied.webp" alt="Applied card in gray" loading="lazy"></div><figcaption>Applied</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-call.webp" alt="Recruiter call card in blue" loading="lazy"></div><figcaption>Call</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-interview.webp" alt="Interview card in purple" loading="lazy"></div><figcaption>Interview</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-assignment.webp" alt="Home assignment card in teal" loading="lazy"></div><figcaption>Home assignment</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-offer.webp" alt="Offer card in plum" loading="lazy"></div><figcaption>Offer</figcaption></figure>
+      </div>
+      <h3>Drag it down to let it go</h3>
+      <p>Swiping sideways only browses. Dragging a card down archives it, like chucking it away. The armed state started as a strong red, and on seeing it I asked to soften it:</p>
+      <p class="quote">"The really dark red is a little bit of an overkill; we can always unarchive it."</p>
+      <div class="pair" data-gallery>
+        <figure><div class="tile tile--zone"><img data-zoom src="images/zone-before.webp" alt="First version: a strong red glow with white text" loading="lazy"></div><figcaption>First version</figcaption></figure>
+        <figure><div class="tile tile--zone"><img data-zoom src="images/drag-armed.webp" alt="Softened: a pale red glow with dark red text" loading="lazy"></div><figcaption>Softened</figcaption></figure>
+      </div>
+      <div class="clip">
+        <div class="phone"><video src="images/archive.mp4?v=2" poster="images/drag-primed.webp" muted loop playsinline preload="none" aria-label="Dragging a card down to archive it and choosing a reason"></video></div>
+        <div class="clip-text"><h3>Nothing is saved until you say why</h3><p>Letting go opens a question, What happened?, and "Keep it" is always there. Then a full-screen line, steady rather than cheerful. There is a button for archiving too, so the gesture is never the only way.</p></div>
+      </div>
+      <div class="clip">
+        <div class="phone"><video src="images/flip.mp4?v=2" poster="images/description.webp" muted loop playsinline preload="none" aria-label="Flipping a card to read the job description on its back"></video></div>
+        <div class="clip-text"><h3>The job description, on the back</h3><p>Onward reads the description from the job link and keeps it on the back of the card. At first it all came in as flat text. Now it has headers, so it's easier to scan.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Dashboard -->
+  <details class="chapter" id="dashboard">
+    <summary><h2>The Dashboard: keep me going</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>A job search is tiresome, and you don't know when it will end. I wanted the Dashboard to give people some control back: how many companies you've applied to, how far you got, how long each journey took. It can't tell you when it will be over, but it makes the process clearer.</p>
+      <div class="parts" data-gallery>
+        <div class="part">
+          <figure><img data-zoom src="images/dash-achieved.webp" width="706" height="338" alt="What you've achieved: 8 calls, 7 interviews, 1 offer, from 12 applications" loading="lazy"></figure>
+          <div><h3>Progress comes first</h3><p>I pictured opening this once a week, or on a bad day after a rejection. So the first thing you see is how far you've already come.</p></div>
+        </div>
+        <div class="part">
+          <figure><img data-zoom src="images/dash-coming.webp" width="706" height="562" alt="Coming up in the next two weeks: two interviews and a home assignment" loading="lazy"></figure>
+          <div><h3>Know what's next</h3><p>Your interviews and assignments for the next two weeks, in one place, so nothing catches you by surprise.</p></div>
+        </div>
+        <div class="part">
+          <figure><img data-zoom src="images/dash-far.webp" width="706" height="816" alt="How far they get: 12 applications leading to 1 offer, stage by stage" loading="lazy"></figure>
+          <div><h3>Honest, but calm</h3><p>See how far each application went. The ones that ended are here too, in a quiet tone and never in red. I used plain counts, because percentages on numbers this small mislead.</p></div>
+        </div>
+        <div class="part">
+          <figure><img data-zoom src="images/dash-journeys.webp" width="706" height="828" alt="Journeys: one bar per company, with its length in days" loading="lazy"></figure>
+          <div><h3>How long it really takes</h3><p>Each bar is one company, from the day you applied until it ended, or until today. A search that feels endless becomes something you can see.</p></div>
+        </div>
+      </div>
+      <div class="clip">
+        <div class="phone"><video src="images/dashboard.mp4?v=2" poster="images/dashboard.webp" muted loop playsinline preload="none" aria-label="Scrolling the Dashboard and opening its full pages, with each tap shown as a purple circle"></video></div>
+        <div class="clip-text"><h3>From a number to a company</h3><p>Every chart opens to a full page, and from there to the card behind it. The Dashboard only reads. It never changes your data.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Onboarding -->
+  <details class="chapter" id="onboarding">
+    <summary><h2>Onboarding: the tour is the stack</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>Once I decided to share Onward, a new person would open it to an empty screen. My idea was a stack of cards, each about a different area of the app, so swiping through them is the lesson.</p>
+      <div class="clip">
+        <div class="phone"><video src="images/tour.mp4?v=3" data-rate="1.25" poster="images/tour-1.webp" muted loop playsinline preload="none" aria-label="Swiping through the welcome tour cards"></video></div>
+        <div class="clip-text"><h3>No sign-up, no sample data</h3><p>No account, no made-up positions and no tooltips. The deck disappears when the first position is saved, and Settings can show it again.</p></div>
+      </div>
+      <h3>Start with the feeling</h3>
+      <p>The first card described the app and counted the cards in a label. Now it starts with what a job search feels like, the label is the same progress bar the real cards use, and an animated hint shows how to swipe.</p>
+      <div class="pair" data-gallery>
+        <figure><div class="tile tile--flat"><img data-zoom src="images/ob-1-before.webp" width="786" height="940" alt="First version of the welcome card: A calm place to keep track of every job you go for, with the label Welcome, 1 of 9" loading="lazy"></div><figcaption>Before</figcaption></figure>
+        <figure><div class="tile tile--flat"><img data-zoom src="images/ob-1-now.webp" width="786" height="940" alt="The welcome card now: Job searching can feel chaotic, with a progress bar and an animated swipe hint" loading="lazy"></div><figcaption>Now</figcaption></figure>
+      </div>
+      <h3>Show it, don't write it</h3>
+      <p>Some of the first pictures were full of small text that repeated the words below them. I redrew them as plain shapes, so you understand the picture at a glance.</p>
+      <div class="pair" data-gallery>
+        <figure><div class="tile tile--flat"><img data-zoom src="images/ob-7-before.webp" width="786" height="740" alt="First version of the archive card: a picture with the words Rejected, Ghosted, Withdrawn, Closed and Move to Archive" loading="lazy"></div><figcaption>Before</figcaption></figure>
+        <figure><div class="tile tile--flat"><img data-zoom src="images/ob-7-now.webp" width="786" height="740" alt="The archive card now: a card tilting down into a soft red glow" loading="lazy"></div><figcaption>Now</figcaption></figure>
+      </div>
+      <div class="parts">
+        <div class="part">
+          <figure><img data-zoom src="images/ob-home.webp" width="674" height="792" alt="Tour card: Add Onward to your Home Screen, with a Show me how button" loading="lazy"></figure>
+          <div><h3>Useful, but not in the way</h3><p>Browsers may clear saved data after a while away, so adding Onward to the Home Screen matters. But it shouldn't interrupt someone who just arrived. It's one card in the tour, and you can do it any time.</p></div>
+        </div>
+      </div>
+      <h3>What the beta brought up</h3>
+      <p>Some early visits came from Android, and the Home Screen steps were written for iPhone. Now the steps match your phone, and where Chrome allows it, installing takes one tap.</p>
+      <div class="pair" data-gallery>
+        <figure><div class="tile tile--flat"><img data-zoom src="images/ob-ios.webp" width="786" height="770" alt="Home Screen steps on iPhone: tap Share or your browser menu, tap Add to Home Screen, tap Add" loading="lazy"></div><figcaption>iPhone</figcaption></figure>
+        <figure><div class="tile tile--flat"><img data-zoom src="images/ob-android.webp" width="786" height="770" alt="Home Screen steps on Android: tap the three dots at the top of Chrome, tap Add to home screen or Install app, tap Install" loading="lazy"></div><figcaption>Android</figcaption></figure>
+      </div>
+    </div>
+  </details>
+
+  <!-- Evidence -->
+  <details class="chapter" id="evidence">
+    <summary><h2>How I know it works</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <dl class="rows">
+        <div><dt>Before the build</dt><dd>The designer agents write every state and string from existing components and tokens, and flag what has no home in the system.</dd></div>
+        <div><dt>After the build</dt><dd>QA tries to break it and reports with evidence. Anything that writes data gets the deepest pass.</dd></div>
+        <div><dt>Before publishing</dt><dd>Agents test on an emulated phone, so I check it on a real one. Nothing ships without my OK.</dd></div>
+      </dl>
+      <div class="stats stats--end">
+        <div><strong>2,368</strong><span>automated tests passing</span></div>
+        <div><strong>166</strong><span>QA checks on Add a step</span></div>
+        <div><strong>500</strong><span>random gestures on the new card, with no unintended save</span></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Learned -->
+  <section class="section" style="margin: 72px 0 0">
+    <h2>What I learned</h2>
+    <p class="closing">Agents read files, not minds. The clearer the system and the decisions, the less there is to correct.</p>
+    <p style="margin-top:20px">What I'm still working out is how this scales in a larger company, with many designers and one system that people and agents both use.</p>
+    <div class="links">
+      <a class="btn btn--primary" href="https://shohamsam.github.io/onward/" target="_blank" rel="noopener">Open Onward</a>
+      <a class="btn" href="https://shohamsam.github.io/onward-storybook/" target="_blank" rel="noopener">Browse the Storybook</a>
+    </div>
+    <p class="fine">Every screen here is the real app with made-up companies and dates.</p>
+  </section>
+</main>
+
+<footer>
+  <span class="footer-copy">&copy; 2025 Shoham Samuel</span>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/shoham-samuel-product-designer/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:shohamsam@gmail.com">Email</a>
+  </div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image" hidden>
+  <div id="lightbox-stage"></div>
+  <p id="lightbox-cap"></p>
+  <div id="lightbox-nav">
+    <button type="button" data-step="-1" aria-label="Previous image">&larr;</button>
+    <span id="lightbox-count" aria-live="polite"></span>
+    <button type="button" data-step="1" aria-label="Next image">&rarr;</button>
+  </div>
+</div>
+
+<script>
+  // Collapsible sections
+  const chapters = [...document.querySelectorAll('details.chapter')];
+  const toggleAll = document.getElementById('toggle-all');
+  const label = () => { toggleAll.textContent = chapters.every(d => d.open) ? 'Collapse all' : 'Expand all'; };
+  toggleAll.addEventListener('click', () => { const open = !chapters.every(d => d.open); chapters.forEach(d => { d.open = open; }); label(); });
+  chapters.forEach(d => d.addEventListener('toggle', label));
+  const openHash = () => {
+    const d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.matches('details.chapter')) { d.open = true; d.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openHash); openHash();
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { const d = document.querySelector(a.hash); if (d) d.open = true; }));
+  addEventListener('beforeprint', () => chapters.forEach(d => { d.open = true; }));
+
+  // Clips play while visible, with a pause button. Reduced motion: only on request.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip video').forEach(v => {
+    if (v.dataset.rate) v.defaultPlaybackRate = v.playbackRate = +v.dataset.rate;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'clip-ctl';
+    v.closest('.clip').querySelector('.clip-text').append(b);
+    let held = calm;
+    const sync = () => { b.innerHTML = v.paused
+      ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.7.7 0 0 0 1.06.6l8.7-5.4a.7.7 0 0 0 0-1.2l-8.7-5.4a.7.7 0 0 0-1.06.6Z"/></svg>Play clip'
+      : '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>Pause clip'; };
+    ['play', 'pause'].forEach(e => v.addEventListener(e, sync)); sync();
+    b.addEventListener('click', () => { if (v.paused) { held = false; v.play(); } else { held = true; v.pause(); } });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !held) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .4 }).observe(v);
+  });
+
+  // Lightbox. Arrow keys step through the images of one [data-gallery].
+  const lb = document.getElementById('lightbox'), stage = document.getElementById('lightbox-stage');
+  const cap = document.getElementById('lightbox-cap'), count = document.getElementById('lightbox-count');
+  let opener, current, gallery = [];
+  const showItem = img => {
+    current = img;
+    const big = new Image(); big.src = img.src; big.alt = img.alt; stage.replaceChildren(big);
+    const fc = img.closest('figure') && img.closest('figure').querySelector(':scope > figcaption');
+    cap.textContent = fc ? fc.textContent : '';
+    lb.classList.toggle('has-nav', gallery.length > 1);
+    count.textContent = gallery.length > 1 ? `${gallery.indexOf(img) + 1} / ${gallery.length}` : '';
+  };
+  const stepLb = n => { if (gallery.length > 1) showItem(gallery[(gallery.indexOf(current) + n + gallery.length) % gallery.length]); };
+  const openLb = img => {
+    const g = img.closest('[data-gallery]');
+    opener = img; gallery = g ? [...g.querySelectorAll('img')] : [img];
+    showItem(img); lb.hidden = false; document.body.style.overflow = 'hidden';
+    (gallery.length > 1 ? lb.querySelector('[data-step="1"]') : lb).focus();
+  };
+  const closeLb = () => { if (lb.hidden) return; lb.hidden = true; document.body.style.overflow = ''; opener.focus({ preventScroll: true }); };
+  lb.tabIndex = -1;
+  document.querySelectorAll('[data-zoom]').forEach(img => {
+    img.tabIndex = 0; img.setAttribute('role', 'button');
+    img.addEventListener('click', () => openLb(img));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); } });
+  });
+  lb.addEventListener('click', closeLb);
+  document.getElementById('lightbox-nav').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (b) stepLb(+b.dataset.step); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); stepLb(e.key === 'ArrowLeft' ? -1 : 1); }
+    if (e.key === 'Tab' && gallery.length < 2) e.preventDefault();
+    if (e.key === 'Tab' && gallery.length > 1) { e.preventDefault(); const b = [...lb.querySelectorAll('button')]; b[document.activeElement === b[0] ? 1 : 0].focus(); }
+  });
+</script>
+</body>
+</html>
