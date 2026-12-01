@@ -302,22 +302,11 @@
     <button type="button" class="toggle-all" id="toggle-all">Expand all</button>
   </div>
 
-  <!-- Principle -->
-  <details class="chapter" id="principle" open>
-    <summary><h2>Why agents needed a system</h2><span class="sign" aria-hidden="true"></span></summary>
-    <div class="chapter-body">
-      <p>My first AI-built screens drifted into two half-built visual directions, both guessed from screenshots. More feedback didn't fix it. A system the agents could read did.</p>
-      <ul class="shift" aria-label="The source of truth moved from Figma, through tokens, to the code and Storybook">
-        <li>Figma</li><li>Tokens</li><li>Code and Storybook</li>
-      </ul>
-      <p>The source of truth moved with it. I started in Figma. Now the built app, its tokens and the written decisions are the truth, because that is what agents read reliably.</p>
-    </div>
-  </details>
-
   <!-- System -->
-  <details class="chapter" id="system">
+  <details class="chapter" id="system" open>
     <summary><h2>The design system</h2><span class="sign" aria-hidden="true"></span></summary>
     <div class="chapter-body">
+      <p>My first AI-built screens drifted into two half-built visual directions, both guessed from screenshots. More feedback didn't fix it. A system the agents could read did.</p>
       <p>I laid out the tokens and components by hand in Figma first, so the decisions came from a designer and not from generated output.</p>
       <div class="wide" data-gallery>
         <figure><div class="shot"><img data-zoom src="images/figma-foundations-full.webp" width="1860" height="1166" alt="The Figma foundations page: color ramps, semantic roles, spacing, radius and type styles" loading="lazy"></div><figcaption>Foundations: raw colors, semantic roles, spacing, radius and type</figcaption></figure>
@@ -355,6 +344,12 @@
           <div><strong>12</strong><span>type styles across the app</span></div>
           <div><strong>0</strong><span>hardcoded colors in component styles</span></div>
         </div>
+      </div>
+      <p style="margin-top:56px">Along the way, the source of truth moved. I started in Figma. Now the built app, its tokens and the written decisions are the truth, because that is what agents read reliably.</p>
+      <ul class="shift" aria-label="The source of truth moved from Figma, through tokens, to the code and Storybook">
+        <li>Figma</li><li>Tokens</li><li>Code and Storybook</li>
+      </ul>
+      <div class="wide">
         <a class="sb" href="https://shohamsam.github.io/onward-storybook/" target="_blank" rel="noopener"><span class="sb-mark" aria-hidden="true">S</span><span><b>See the components in Storybook</b><span>Every state, with made-up data</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
