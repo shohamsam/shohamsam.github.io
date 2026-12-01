@@ -74,20 +74,20 @@
   .section-label {
     font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--ink-3);
-    margin-bottom: 32px;
+    margin-bottom: 12px;
   }
   h2 {
-    font-family: var(--f-serif);
-    font-size: clamp(28px, 4vw, 40px);
-    font-style: italic;
-    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 36px);
+    font-weight: 600;
     color: var(--ink);
     line-height: 1.2;
     margin-bottom: 20px;
   }
+  /* Room for the longest headings to stay on one row */
+  @media (min-width: 1020px) { h2 { margin-right: -152px; } }
   h3 {
     font-family: var(--f-sans);
-    font-size: 18px; font-weight: 600;
+    font-size: 22px; font-weight: 600; line-height: 1.2;
     color: var(--ink); margin-bottom: 12px;
   }
   p { font-size: 17px; color: var(--ink-2); line-height: 1.75; margin-bottom: 16px; }
@@ -254,7 +254,7 @@
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 16px;
   }
-  .star-heading h4 { margin: 0; font-family: var(--f-serif); font-size: clamp(28px, 4vw, 40px); font-style: italic; font-weight: 400; color: var(--ink); line-height: 1.2; }
+  .star-heading h4 { margin: 0; font-size: clamp(28px, 3.2vw, 36px); font-weight: 600; color: var(--ink); line-height: 1.2; }
   .stars { display: flex; gap: 6px; align-items: center; }
   .star { width: 28px; height: 28px; }
 
@@ -342,7 +342,7 @@
 
     <!-- About -->
     <section class="section">
-      <h2>About</h2>
+      <p class="section-label">About</p>
       <h2>Redesigning the purchase pages of Atera</h2>
       <p>Atera is a SaaS management platform used by IT professionals. As the product designer in the billing and subscription squad, I led the project. My work included investigating the data, desk research, prototyping, working with the product researcher, and of course designing the purchase page based on the results of the study.</h2>
 
@@ -452,7 +452,7 @@
 
     <!-- Desk Research -->
     <section class="section" style="margin-top: 72px;">
-      <h2>Desk Research</h2>
+      <p class="section-label">Desk Research</p>
       <h2>Next step — desk research</h2>
       <p>To gain a better understanding of the industry's standards and best practices I set out on a journey of inspecting various purchase pages from different SaaS companies.</h2>
       <div class="full-img">
@@ -684,7 +684,7 @@
   <!-- Final Design -->
   <div class="content">
     <section class="section" style="margin-top: 72px;">
-      <h2>Final Design</h2>
+      <p class="section-label">Final Design</p>
       <h2>End Of Trial Purchase Page</h2>
       <p>We incorporated the test results and finalized the design, taking a "mix and match" approach — using what worked best from each test. Here's what it looked like:</h2>
 
@@ -718,7 +718,7 @@
 
     <!-- Closing Thoughts -->
     <section class="section" style="margin-top: 72px;">
-      <h2>Closing Thoughts</h2>
+      <p class="section-label">Closing Thoughts</p>
       <h2>Questions I received along the way</h2>
 
       <h3>Did we perhaps emphasize Network Discovery too much?</h3>
