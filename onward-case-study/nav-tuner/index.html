@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Onward Nav Tuner - Shoham Samuel</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a phone-sized live preview of Onward's nav bar beside grouped sliders; stacks on phones. */
+:root {
+  --bg: #eef0f4;
+  --panel: #ffffff;
+  --fg: #11141a;
+  --muted: #5b6069;
+  --line: #d6d9df;
+  --accent: #523da1;
+  --accent-soft: #e3e1fb;
+  --font: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #14161b; --panel: #1d2027; --fg: #eef0f4; --muted: #a2a7b0; --line: #343842; --accent: #b6abf2; --accent-soft: #2e2856; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #14161b; --panel: #1d2027; --fg: #eef0f4; --muted: #a2a7b0; --line: #343842; --accent: #b6abf2; --accent-soft: #2e2856; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; }
+.page { max-width: 980px; margin: 0 auto; padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
+h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+.lead { margin: 4px 0 0; color: var(--muted); max-width: 60ch; line-height: 1.5; }
+.layout { display: grid; grid-template-columns: 393px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- The preview: Onward's own light palette, whatever the page theme ---- */
+.phone { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); width: 100%; max-width: 393px; margin: 0 auto; height: 620px; border-radius: 28px; overflow: hidden; background: #f5f7fa; color: #11141a; border: 1px solid var(--line); display: flex; flex-direction: column; }
+@media (max-width: 820px) { .phone { position: relative; top: 0; height: 520px; } }
+.scroller { flex: 1; overflow-y: auto; padding: 18px 20px 120px; display: flex; flex-direction: column; gap: 14px; }
+.p-title { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+.card { background: #fdfdff; border-radius: 14px; padding: 16px; box-shadow: 0 14px 32px -10px rgba(23,20,31,.16); display: flex; flex-direction: column; gap: 10px; }
+.card h3 { margin: 0; font-size: 15px; font-weight: 500; }
+.big { font-size: 34px; font-weight: 400; letter-spacing: -0.02em; }
+.muted { color: #656970; font-size: 13px; }
+.flow { height: 120px; border-radius: 6px; background: linear-gradient(90deg, #d6d9df 0 12%, transparent 12%), linear-gradient(180deg, #e3e1fb, #ece9fb); position: relative; overflow: hidden; }
+.flow i { position: absolute; display: block; border-radius: 4px; background: #7867cf; }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: #fdfdff; border-radius: 14px; }
+.logo { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 600; }
+.row p { margin: 0; }
+.photo { height: 180px; border-radius: 14px; background: radial-gradient(circle at 20% 30%, #f2994a, transparent 45%), radial-gradient(circle at 75% 40%, #7867cf, transparent 45%), radial-gradient(circle at 45% 85%, #2d9cdb, transparent 50%), #2a2d34; }
+
+/* The nav: every value comes from the sliders (CSS variables set by the script). */
+.dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 var(--side) var(--below); pointer-events: none; }
+.bar { pointer-events: auto; position: relative; display: flex; justify-content: space-between; align-items: stretch; height: var(--bar-h); padding: var(--bar-pad); border-radius: 999px; border: 1px solid transparent;
+  background: linear-gradient(var(--glass), var(--glass)) padding-box, linear-gradient(180deg, rgba(253,253,255,var(--rim-top)) 0%, rgba(253,253,255,calc(var(--rim-top) * .45)) 45%, rgba(17,20,26,var(--rim-bottom)) 100%) border-box;
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--sat)) brightness(var(--bright)); backdrop-filter: blur(var(--blur)) saturate(var(--sat)) brightness(var(--bright));
+  box-shadow: 0 18px 40px -12px rgba(23,20,31,var(--shadow)), 0 2px 6px rgba(23,20,31,calc(var(--shadow) * .25)), inset 0 1px 1px rgba(253,253,255,.95), inset 0 -1px 1px rgba(17,20,26,.08); }
+.bar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(253,253,255,var(--sheen)) 0%, rgba(253,253,255,calc(var(--sheen) * .18)) 50%, rgba(253,253,255,0) 100%); }
+.tab { position: relative; flex: var(--tab-flex); min-width: 44px; padding: 0 var(--tab-x); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: none; border-radius: 999px; color: var(--label); font: 500 10px/1.2 var(--font); letter-spacing: .01em; cursor: pointer; }
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-current="page"] { border-radius: var(--pill-r); background: var(--pill-bg); color: #523da1; box-shadow: inset 0 .5px 0 rgba(253,253,255,var(--pill-rim)), inset 0 0 0 .5px rgba(17,20,26,calc(var(--pill-rim) * .06)); }
+.tab:focus-visible { outline: 2px solid #523da1; outline-offset: 1px; }
+
+/* ---- Controls ---- */
+.controls { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.group { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.group h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+.ctl label { font-weight: 500; }
+.ctl output { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+.ctl input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 28px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 8px 12px; font: 500 13px var(--font); min-height: 36px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 0; border-radius: 12px; padding: 12px 16px; font: 600 14px var(--font); cursor: pointer; min-height: 44px; }
+.btn.primary { background: var(--accent); color: var(--panel); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); }
+.note { color: var(--muted); font-size: 13px; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .tab { transition: background-color .15s ease, color .15s ease; } }
+</style>
+
+<div class="page">
+  <header>
+    <p style="margin:0 0 14px"><a href="../#nav-tuner" style="color:var(--accent);font-weight:500;text-decoration:none;display:inline-block;padding:8px 0">&larr; Back to the case study</a></p>
+    <h1>Onward Nav Tuner</h1>
+    <p class="lead">The tool I used to tune Onward's nav bar. Drag the sliders and watch it change, and scroll the preview so content passes behind the glass. It starts with the settings I chose. The data is made up.</p>
+  </header>
+
+  <div class="layout">
+    <div class="phone" id="phone">
+      <div class="scroller" id="scroller"></div>
+      <div class="dock">
+        <nav class="bar" id="bar" aria-label="Preview nav">
+          <button class="tab" data-tab="settings" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>Settings</span></button>
+          <button class="tab" data-tab="stack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><span>Stack</span></button>
+          <button class="tab" data-tab="add" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg><span>Add</span></button>
+          <button class="tab" data-tab="dashboard" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span>Dashboard</span></button>
+          <button class="tab" data-tab="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg><span>Search</span></button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="controls">
+      <section class="group" aria-labelledby="g-bg">
+        <h2 id="g-bg">What's behind the bar</h2>
+        <div class="seg" id="bgSeg">
+          <button type="button" data-bg="dashboard" aria-pressed="true">Dashboard cards</button>
+          <button type="button" data-bg="archive" aria-pressed="false">Archive list</button>
+          <button type="button" data-bg="photo" aria-pressed="false">Colorful photo</button>
+        </div>
+        <p class="note">Tap a tab in the preview to move the selection.</p>
+      </section>
+
+      <section class="group" aria-labelledby="g-pill">
+        <h2 id="g-pill">Selected tab</h2>
+        <div id="pillCtls"></div>
+        <div class="seg" id="widthSeg" aria-label="Tab widths">
+          <button type="button" data-flex="hug" aria-pressed="true">Pill hugs the word</button>
+          <button type="button" data-flex="equal" aria-pressed="false">All tabs equal width</button>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-glass">
+        <h2 id="g-glass">Glass</h2>
+        <div id="glassCtls"></div>
+        <div class="seg" id="tintSeg" aria-label="Glass tint">
+          <button type="button" data-tint="222,225,231" aria-pressed="true">Cool grey</button>
+          <button type="button" data-tint="253,253,255" aria-pressed="false">White</button>
+          <button type="button" data-tint="227,225,251" aria-pressed="false">Lavender</button>
+          <button type="button" data-tint="40,43,50" aria-pressed="false">Smoke</button>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-out">
+        <h2 id="g-out">Your settings</h2>
+        <pre id="out" aria-live="polite"></pre>
+        <div class="actions">
+          <button class="btn primary" id="copy" type="button">Copy settings</button>
+          <button class="btn ghost" id="reset" type="button">Back to what's live</button>
+        </div>
+        <p class="note" id="copyNote">Copies the values and token names.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // What is live in Onward today. "Back to what's live" returns here.
+  const LIVE = { pillR: 26, tabX: 16, barPad: 3, pillAlpha: 0.09, pillRim: 0.7, glassAlpha: 0.38, blur: 3, sat: 250, bright: 0.98, rimTop: 0.1, rimBottom: 0.07, sheen: 0.15, shadow: 0.2, tint: '227,225,251', flex: 'hug', bg: 'dashboard', tab: 'dashboard' };
+  const PILL = [
+    ['pillR', 'Corner roundness', 0, 32, 1, 'px'],
+    ['tabX', 'Room either side of the word', 2, 24, 1, 'px'],
+    ['barPad', 'Room above and below the pill', 2, 12, 1, 'px'],
+    ['pillAlpha', 'Pill darkness', 0, 0.3, 0.01, ''],
+    ['pillRim', 'Pill edge highlight', 0, 1, 0.05, ''],
+  ];
+  const GLASS = [
+    ['glassAlpha', 'Glass tint strength', 0, 0.95, 0.01, ''],
+    ['blur', 'Blur', 0, 40, 1, 'px'],
+    ['sat', 'Color from behind', 100, 320, 5, '%'],
+    ['bright', 'Brightness', 0.85, 1.25, 0.01, ''],
+    ['rimTop', 'Top edge light', 0, 1, 0.05, ''],
+    ['rimBottom', 'Bottom edge shade', 0, 0.4, 0.01, ''],
+    ['sheen', 'Sheen', 0, 0.9, 0.05, ''],
+    ['shadow', 'Shadow', 0, 0.6, 0.01, ''],
+  ];
+  let s = { ...LIVE };
+  try { const saved = JSON.parse(localStorage.getItem('onward-nav-tuner-portfolio') || 'null'); if (saved) s = { ...LIVE, ...saved }; } catch (e) {}
+
+  const phone = document.getElementById('phone');
+  const bar = document.getElementById('bar');
+
+  function slider(host, [key, label, min, max, step, unit]) {
+    const id = 'c-' + key;
+    const wrap = document.createElement('div');
+    wrap.className = 'ctl';
+    wrap.innerHTML = `<label for="${id}">${label}</label><output id="${id}-v" for="${id}"></output><input id="${id}" type="range" min="${min}" max="${max}" step="${step}">`;
+    host.appendChild(wrap);
+    const input = wrap.querySelector('input');
+    const out = wrap.querySelector('output');
+    input.value = s[key];
+    const show = () => { out.textContent = (+s[key]).toString() + unit; };
+    show();
+    input.addEventListener('input', () => { s[key] = +input.value; show(); apply(); });
+    return () => { input.value = s[key]; show(); };
+  }
+  const refreshers = [...PILL.map((c) => slider(document.getElementById('pillCtls'), c)), ...GLASS.map((c) => slider(document.getElementById('glassCtls'), c))];
+
+  function seg(id, attr, key) {
+    const host = document.getElementById(id);
+    const sync = () => host.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === s[key])));
+    host.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; s[key] = b.dataset[attr]; sync(); apply(); });
+    sync();
+    return sync;
+  }
+  const segSyncs = [seg('bgSeg', 'bg', 'bg'), seg('widthSeg', 'flex', 'flex'), seg('tintSeg', 'tint', 'tint')];
+
+  bar.addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (!t) return; s.tab = t.dataset.tab; apply(); });
+
+  const BACKDROPS = {
+    dashboard: `<h2 class="p-title">Dashboard</h2>
+      <div class="card"><h3>What you've achieved</h3><div style="display:flex;gap:28px"><div><div class="big">8</div><div class="muted">calls</div></div><div><div class="big">7</div><div class="muted">interviews</div></div><div><div class="big">1</div><div class="muted">offer</div></div></div><div class="muted">From 12 applications since September.</div></div>
+      <div class="card"><h3>Coming up</h3><div class="muted">Nothing in the next 2 weeks.</div></div>
+      <div class="card"><h3>How far they get</h3><div class="big">12 → 1</div><div class="muted">applications to an offer · 6 still going</div><div class="flow"><i style="left:12%;top:0;width:10%;height:40%"></i><i style="left:34%;top:0;width:10%;height:22%;background:#523da1"></i><i style="left:58%;top:0;width:10%;height:12%;background:#2e1d65"></i><i style="left:88%;top:0;width:12%;height:100%;background:#bbb7ec"></i></div></div>
+      <div class="card"><h3>Journeys</h3><div class="muted">Each line is one application, from applied to today.</div><div style="display:flex;flex-direction:column;gap:8px">${'PQRSTUV'.split('').map((l, i) => `<div style="display:flex;align-items:center;gap:8px"><span style="margin-left:${80 + i * 6}px;width:${50 + i * 4}px;height:24px;border-radius:999px;background:#e3e1fb;display:inline-grid;place-items:center start;padding-left:6px;font-size:12px">${l}</span><span class="muted">11d</span></div>`).join('')}</div></div>`,
+    archive: `<h2 class="p-title">Your stack</h2>` + [['N','Northwind Orchard','Rejected','#e3e1fb','#523da1'],['B','Brightline','No reply','#cce6cc','#005810'],['C','Cedar & Co','Withdrew','#fbd3ce','#94020d'],['F','Fieldnote','Rejected','#e3e1fb','#523da1'],['H','Harbor Labs','No reply','#eedbbd','#835200'],['M','Meridian','Role closed','#e3e1fb','#523da1'],['P','Pinecrest','Rejected','#cce6cc','#005810'],['Q','Quill','No reply','#fbd3ce','#94020d'],['S','Saltmarsh','Rejected','#e3e1fb','#523da1'],['T','Tidewater','Withdrew','#eedbbd','#835200']].map(([l, c, w, bg, fg]) => `<div class="row"><span class="logo" style="background:${bg};color:${fg}">${l}</span><div style="flex:1;min-width:0"><p style="font-weight:500">${c}</p><p class="muted">Product Designer</p></div><span class="muted">${w}</span></div>`).join(''),
+    photo: `<h2 class="p-title">Something colorful</h2><div class="photo"></div><div class="card"><h3>A busy background</h3><div class="muted">Glass shows best over color. Scroll so the colors pass behind the bar.</div></div><div class="photo" style="background:radial-gradient(circle at 30% 60%, #27ae60, transparent 45%),radial-gradient(circle at 70% 30%, #eb5757, transparent 45%),#1f2228"></div><div class="photo"></div>`,
+  };
+  let shownBg = null;
+
+  function apply() {
+    const st = phone.style;
+    st.setProperty('--side', '12px');
+    st.setProperty('--below', '20px');
+    st.setProperty('--bar-h', '64px');
+    st.setProperty('--bar-pad', s.barPad + 'px');
+    st.setProperty('--tab-x', s.tabX + 'px');
+    st.setProperty('--tab-flex', s.flex === 'equal' ? '1 1 0' : '0 1 auto');
+    st.setProperty('--pill-r', s.pillR + 'px');
+    st.setProperty('--pill-bg', `rgba(17,20,26,${s.pillAlpha})`);
+    st.setProperty('--pill-rim', s.pillRim);
+    st.setProperty('--glass', `rgba(${s.tint},${s.glassAlpha})`);
+    st.setProperty('--blur', s.blur + 'px');
+    st.setProperty('--sat', s.sat + '%');
+    st.setProperty('--bright', s.bright);
+    st.setProperty('--rim-top', s.rimTop);
+    st.setProperty('--rim-bottom', s.rimBottom);
+    st.setProperty('--sheen', s.sheen);
+    st.setProperty('--shadow', s.shadow);
+    st.setProperty('--label', s.tint === '40,43,50' ? '#e9ebef' : '#34383f');
+    bar.querySelectorAll('.tab').forEach((t) => (t.dataset.tab === s.tab ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
+    if (shownBg !== s.bg) { document.getElementById('scroller').innerHTML = BACKDROPS[s.bg]; shownBg = s.bg; }
+    document.getElementById('out').textContent = summary();
+    try { localStorage.setItem('onward-nav-tuner-portfolio', JSON.stringify(s)); } catch (e) {}
+  }
+
+  const tintName = { '222,225,231': 'cool grey', '253,253,255': 'white', '227,225,251': 'lavender', '40,43,50': 'smoke' };
+  function summary() {
+    return [
+      'Onward nav settings',
+      `Selected tab: corners ${s.pillR}px, ${s.tabX}px either side, ${s.barPad}px above/below, darkness ${s.pillAlpha}, edge ${s.pillRim}, ${s.flex === 'equal' ? 'all tabs equal width' : 'pill hugs the word'}`,
+      `Glass: ${tintName[s.tint] || s.tint} at ${s.glassAlpha}, blur ${s.blur}px, color ${s.sat}%, brightness ${s.bright}`,
+      `Edge: top light ${s.rimTop}, bottom shade ${s.rimBottom}, sheen ${s.sheen}, shadow ${s.shadow}`,
+      '',
+      'Tokens:',
+      `--radius-nav-pill: ${s.pillR}px;`,
+      `--spacing-nav-tab-x: ${s.tabX}px;`,
+      `--spacing-nav-pad: ${s.barPad}px;`,
+      `--color-nav-pill-bg: rgba(17, 20, 26, ${s.pillAlpha});`,
+      `--color-nav-glass-bg: rgba(${s.tint.replace(/,/g, ', ')}, ${s.glassAlpha});`,
+      `--blur-nav: blur(${s.blur}px) saturate(${s.sat}%) brightness(${s.bright});`,
+      `rim top ${s.rimTop} / bottom ${s.rimBottom}; sheen ${s.sheen}; shadow ${s.shadow}; pill edge ${s.pillRim}; tabs ${s.flex}`,
+    ].join('\n');
+  }
+
+  document.getElementById('copy').addEventListener('click', () => {
+    const text = summary();
+    const note = document.getElementById('copyNote');
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('out')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); note.textContent = 'Copying was blocked here, so the text is selected: copy it from your keyboard menu.'; };
+    try { navigator.clipboard.writeText(text).then(() => { note.textContent = 'Copied.'; }, fallback); } catch (e) { fallback(); }
+  });
+  document.getElementById('reset').addEventListener('click', () => { s = { ...LIVE }; refreshers.forEach((f) => f()); segSyncs.forEach((f) => f()); apply(); document.getElementById('copyNote').textContent = 'Back to what is live in Onward.'; });
+
+  apply();
+})();
+</script>
+
+</body></html>

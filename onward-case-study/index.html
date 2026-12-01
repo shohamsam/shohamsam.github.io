@@ -93,6 +93,8 @@
   .stats.stats--4 { grid-template-columns: repeat(4, 1fr); }
   .sb { display: flex; align-items: center; gap: 20px; margin-top: 32px; padding: 24px 28px; border: 1px solid var(--rule); border-radius: 16px; transition: border-color .2s; } .sb:hover { border-color: var(--accent); }
   .sb-mark { flex: none; width: 48px; height: 48px; border-radius: 12px; background: #ff4785; color: #fff; display: grid; place-items: center; font-weight: 600; }
+  .sb-mark.sb-mark--tune { background: #7867cf; } .sb .sb-mark svg { margin: 0; }
+  .shot--link { display: block; transition: border-color .2s; } .shot--link:hover { border-color: var(--accent); }
   .sb b { display: block; font-size: 17px; color: var(--ink); font-weight: 600; } .sb span span { font-size: 14px; color: var(--ink-3); } .sb svg { margin-left: auto; flex: none; }
 
   .parts { display: grid; gap: 64px; margin: 56px 0 72px; }
@@ -382,6 +384,18 @@
         </ol>
         <p class="flow-key"><span class="me"><i></i>Mine</span><span><i></i>Agents</span></p>
       </div>
+      <h3>I decide on a canvas</h3>
+      <p>For new features, Claude draws the options and the states on a shared canvas. I comment right on it, a new version appears next to the old one, and I choose.</p>
+      <div class="wide" data-gallery>
+        <figure><div class="shot"><img data-zoom src="images/canvas-nav.webp" width="2400" height="1441" alt="Canvas with three nav bar options, the Archive list, and a fifth board drawn after a comment, with a note under each" loading="lazy"></div><figcaption>Three nav bar options, and the one I chose: A2, drawn after my comment. The notes are Claude's.</figcaption></figure>
+        <figure><div class="shot"><img data-zoom src="images/canvas-step.webp" width="1952" height="1240" alt="Canvas with four Add a step boards: reading the text, four steps found, the review list, and the planned steps on the card" loading="lazy"></div><figcaption>An early version of Add a step, from brain dump to planned steps</figcaption></figure>
+      </div>
+      <h3 id="nav-tuner">When words weren't enough, I asked for a tool</h3>
+      <p>I wanted the nav bar to feel like glass, and a few rounds of describing it didn't get me there. So I asked Claude for a tool where I could adjust the shape and the glass myself. I tuned it by eye and copied my settings, and they went into the app as tokens.</p>
+      <div class="wide">
+        <figure><a class="shot shot--link" href="nav-tuner/"><img src="images/nav-tuner.webp" width="1960" height="1336" alt="The Nav Tuner: a live preview of Onward's nav bar beside sliders for the selected tab and the glass" loading="lazy"></a></figure>
+        <a class="sb" href="nav-tuner/"><span class="sb-mark sb-mark--tune" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></span><span><b>Try the Nav Tuner</b><span>It starts with the settings I chose</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
       <div class="clip">
         <div class="phone phone--rec"><video src="images/sheet-bug.mp4" poster="images/sheet-bug.webp" muted loop playsinline preload="none" aria-label="Screen recording: tapping the note field throws the whole sheet off the top of the screen, then it drops back"></video></div>
         <div class="clip-text"><h3>Why the last check is in my hand</h3><p>I tapped the note field and the whole sheet flew off the screen. The agents test without a real keyboard, so they never saw it. I recorded it on my phone and sent it back. It took three recordings and three fixes.</p></div>
@@ -546,7 +560,7 @@
       <a class="btn btn--primary" href="https://shohamsam.github.io/onward/" target="_blank" rel="noopener">Open Onward</a>
       <a class="btn" href="https://shohamsam.github.io/onward-storybook/" target="_blank" rel="noopener">Browse the Storybook</a>
     </div>
-    <p class="fine">Every screen here is the real app with made-up companies and dates.</p>
+    <p class="fine">The app screens use made-up companies and dates.</p>
   </section>
 </main>
 
@@ -577,9 +591,28 @@
   chapters.forEach(d => d.addEventListener('toggle', label));
   const openHash = () => {
     const d = location.hash && document.getElementById(location.hash.slice(1));
-    if (d && d.matches('details.chapter')) { d.open = true; d.scrollIntoView(); }
+    if (!d) return;
+    const c = d.closest('details.chapter');
+    if (c) { c.open = true; d.scrollIntoView(); }
   };
   addEventListener('hashchange', openHash); openHash();
+
+  // Coming back from the Nav Tuner: reopen the same sections and land on the same spot.
+  const KEY = 'onward-return', spot = document.getElementById('nav-tuner');
+  document.querySelectorAll('a[href="nav-tuner/"]').forEach(a => a.addEventListener('click', () => {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ open: chapters.filter(d => d.open).map(d => d.id), top: spot.getBoundingClientRect().top })); } catch (e) {}
+  }));
+  if (location.hash === '#nav-tuner') {
+    try {
+      const was = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY);
+      if (was) {
+        chapters.forEach(d => { d.open = was.open.includes(d.id); });
+        let moved = false; ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => { moved = true; }, { once: true, passive: true }));
+        const land = () => { if (!moved) scrollTo(0, scrollY + spot.getBoundingClientRect().top - was.top); };
+        land(); requestAnimationFrame(land); addEventListener('load', () => { land(); setTimeout(land, 300); });
+      }
+    } catch (e) {}
+  }
   document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => { const d = document.querySelector(a.hash); if (d) d.open = true; }));
   addEventListener('beforeprint', () => chapters.forEach(d => { d.open = true; }));
 
