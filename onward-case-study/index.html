@@ -138,6 +138,19 @@
   .clip-ctl { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; min-height: 40px; padding: 0 18px 0 14px; border: 1px solid var(--rule); border-radius: 99px; background: #fff; font: 500 14px/1 var(--f-sans); color: var(--ink); cursor: pointer; }
   .clip-ctl svg { width: 14px; height: 14px; fill: currentColor; }
   .clip-ctl:hover { border-color: var(--ink-3); }
+  .clip--onphone .phone { position: relative; cursor: pointer; }
+  .clip--onphone .clip-ctl { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; width: 64px; height: 64px; min-height: 0; padding: 0; justify-content: center; gap: 0; border: 0; border-radius: 50%; background: rgba(13,17,23,.72); color: #fff; font-size: 0; box-shadow: 0 6px 20px rgba(13,17,23,.3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .2s; }
+  .clip--onphone .clip-ctl svg { width: 22px; height: 22px; }
+  .clip--onphone .phone.is-paused .clip-ctl, .clip--onphone .phone.flash .clip-ctl, .clip--onphone .clip-ctl:focus-visible { opacity: 1; }
+  @media (hover: hover) { .clip--onphone .phone:hover .clip-ctl { opacity: 1; } }
+  .flow-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .flow-steps button { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 14px; align-items: start; width: 100%; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 14px; background: #fff; font: inherit; text-align: left; color: var(--ink); cursor: pointer; transition: background-color .2s, border-color .2s; }
+  .flow-steps button:hover { border-color: var(--ink-3); }
+  .flow-steps .n { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #efedfc; color: var(--accent-ink); font-size: 13px; font-weight: 600; transition: background-color .2s, color .2s; }
+  .flow-steps b { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .flow-steps small { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  .flow-steps [aria-current="true"] { background: #efedfc; border-color: transparent; }
+  .flow-steps [aria-current="true"] .n { background: var(--accent-ink); color: #fff; }
   [data-zoom] { cursor: zoom-in; }
 
   /* Shift and flow diagrams */
@@ -243,6 +256,7 @@
   <ul class="nav-links">
     <li><a href="#system">Design system</a></li>
     <li><a href="#pipeline">Agents</a></li>
+    <li><a href="#core-flow">Using it</a></li>
     <li><a href="#add-a-step">Add a step</a></li>
     <li><a href="#card">The card</a></li>
     <li><a href="#dashboard">Dashboard</a></li>
@@ -391,9 +405,29 @@
         <figure><a class="shot shot--link" href="nav-tuner/"><img src="images/nav-tuner.webp" width="1960" height="1336" alt="The Nav Tuner: a live preview of Onward's nav bar beside sliders for the selected tab and the glass" loading="lazy"></a></figure>
         <a class="sb" href="nav-tuner/"><span class="sb-mark sb-mark--tune" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/></svg></span><span><b>Try the Nav Tuner</b><span>It starts with the settings I chose</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
-      <div class="clip">
+      <div class="clip clip--onphone">
         <div class="phone phone--rec"><video src="images/sheet-bug.mp4" poster="images/sheet-bug.webp" muted loop playsinline preload="none" aria-label="Screen recording: tapping the note field throws the whole sheet off the top of the screen, then it drops back"></video></div>
         <div class="clip-text"><h3>Why the last check is in my hand</h3><p>I tapped the note field and the whole sheet flew off the screen. The agents test without a real keyboard, so they never saw it. I recorded it on my phone and sent it back. It took three recordings and three fixes.</p></div>
+      </div>
+    </div>
+  </details>
+
+  <!-- Core flow -->
+  <details class="chapter" id="core-flow" open>
+    <summary><h2>Using Onward</h2><span class="sign" aria-hidden="true"></span></summary>
+    <div class="chapter-body">
+      <p>Before the details, this is the core of the app, from adding a position to letting one go. Pick a part to jump to it.</p>
+      <div class="clip clip--onphone">
+        <div class="phone"><video src="images/core-flow.mp4" poster="images/core-flow.webp" muted loop playsinline preload="none" aria-label="Screen recording: adding a position from a link, swiping between cards, expanding one, flipping it to the job description, and archiving one"></video></div>
+        <div class="clip-text">
+          <ol class="flow-steps" aria-label="Jump to a part of the clip">
+            <li><button type="button" data-t="0"><span class="n">1</span><b>Add</b><small>Paste a job link. Onward fills in the company, the role, the logo and the job description.</small></button></li>
+            <li><button type="button" data-t="11.8"><span class="n">2</span><b>Swipe</b><small>Swipe sideways to move through your positions, one card at a time.</small></button></li>
+            <li><button type="button" data-t="18.8"><span class="n">3</span><b>Expand</b><small>Open a card to see every step of the process, the contacts and your notes.</small></button></li>
+            <li><button type="button" data-t="29.3"><span class="n">4</span><b>Flip</b><small>Flip it over to read the job description on the back.</small></button></li>
+            <li><button type="button" data-t="37.4"><span class="n">5</span><b>Archive</b><small>Drag a card down to let it go. A short line reminds you it was one company's answer.</small></button></li>
+          </ol>
+        </div>
       </div>
     </div>
   </details>
@@ -411,7 +445,7 @@
       </div></figure>
       <h3>The review step is a trust decision</h3>
       <p>The system does the parsing, but nothing is saved until you approve the list. Steps without a date are saved as planned and marked done later, and adding steps can be undone.</p>
-      <div class="clip">
+      <div class="clip clip--onphone">
         <div class="phone"><video src="images/addstep.mp4?v=2" poster="images/step-empty.webp" muted loop playsinline preload="none" aria-label="Typing three steps, reviewing them and saving"></video></div>
         <div class="clip-text"><h3>The whole flow</h3><p>The chips, spacing and type all come from the tokens, so a new screen looks like the rest of the app.</p></div>
       </div>
@@ -452,11 +486,11 @@
         <figure><div class="tile tile--zone"><img data-zoom src="images/zone-before.webp" alt="First version: a strong red glow with white text" loading="lazy"></div><figcaption>First version</figcaption></figure>
         <figure><div class="tile tile--zone"><img data-zoom src="images/drag-armed.webp" alt="Softened: a pale red glow with dark red text" loading="lazy"></div><figcaption>Softened</figcaption></figure>
       </div>
-      <div class="clip">
+      <div class="clip clip--onphone">
         <div class="phone"><video src="images/archive.mp4?v=2" poster="images/drag-primed.webp" muted loop playsinline preload="none" aria-label="Dragging a card down to archive it and choosing a reason"></video></div>
         <div class="clip-text"><h3>Nothing is saved until you say why</h3><p>Letting go opens a question, What happened?, and "Keep it" is always there. Then a full-screen line, steady rather than cheerful. There is a button for archiving too, so the gesture is never the only way.</p></div>
       </div>
-      <div class="clip">
+      <div class="clip clip--onphone">
         <div class="phone"><video src="images/flip.mp4?v=2" poster="images/description.webp" muted loop playsinline preload="none" aria-label="Flipping a card to read the job description on its back"></video></div>
         <div class="clip-text"><h3>The job description, on the back</h3><p>Onward reads the description from the job link and keeps it on the back of the card. At first it all came in as flat text. Now it has headers, so it's easier to scan.</p></div>
       </div>
@@ -486,7 +520,7 @@
           <div><h3>How long it really takes</h3><p>Each bar is one company, from the day you applied until it ended, or until today. A search that feels endless becomes something you can see.</p></div>
         </div>
       </div>
-      <div class="clip">
+      <div class="clip clip--onphone">
         <div class="phone"><video src="images/dashboard.mp4?v=2" poster="images/dashboard.webp" muted loop playsinline preload="none" aria-label="Scrolling the Dashboard and opening its full pages, with each tap shown as a purple circle"></video></div>
         <div class="clip-text"><h3>From a number to a company</h3><p>Every chart opens to a full page, and from there to the card behind it. The Dashboard only reads. It never changes your data.</p></div>
       </div>
@@ -498,7 +532,7 @@
     <summary><h2>Onboarding: the tour is the stack</h2><span class="sign" aria-hidden="true"></span></summary>
     <div class="chapter-body">
       <p>Once I decided to share Onward, a new person would open it to an empty screen. My idea was a stack of cards, each about a different area of the app, so swiping through them is the lesson.</p>
-      <div class="clip">
+      <div class="clip clip--onphone">
         <div class="phone"><video src="images/tour.mp4?v=3" data-rate="1.25" poster="images/tour-1.webp" muted loop playsinline preload="none" aria-label="Swiping through the welcome tour cards"></video></div>
         <div class="clip-text"><h3>No sign-up, no sample data</h3><p>No account, no made-up positions and no tooltips. The deck disappears when the first position is saved, and Settings can show it again.</p></div>
       </div>
@@ -617,14 +651,34 @@
     if (v.dataset.rate) v.defaultPlaybackRate = v.playbackRate = +v.dataset.rate;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'clip-ctl';
-    v.closest('.clip').querySelector('.clip-text').append(b);
+    const clip = v.closest('.clip'); (clip.classList.contains('clip--onphone') ? v.parentElement : clip.querySelector('.clip-text')).append(b);
     let held = calm;
     const sync = () => { b.innerHTML = v.paused
       ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.7.7 0 0 0 1.06.6l8.7-5.4a.7.7 0 0 0 0-1.2l-8.7-5.4a.7.7 0 0 0-1.06.6Z"/></svg>Play clip'
-      : '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>Pause clip'; };
+      : '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>Pause clip';
+      b.setAttribute('aria-label', v.paused ? 'Play clip' : 'Pause clip'); };
     ['play', 'pause'].forEach(e => v.addEventListener(e, sync)); sync();
-    b.addEventListener('click', () => { if (v.paused) { held = false; v.play(); } else { held = true; v.pause(); } });
+    const toggle = () => { if (v.paused) { held = false; v.play(); } else { held = true; v.pause(); } };
+    if (clip.classList.contains('clip--onphone')) {
+      // The whole screen plays and pauses. Shown on hover, while paused, or briefly after a tap.
+      const ph = v.parentElement; let t;
+      const state = () => ph.classList.toggle('is-paused', v.paused);
+      ['play', 'pause'].forEach(e => v.addEventListener(e, state)); state();
+      ph.addEventListener('click', () => { toggle(); ph.classList.add('flash'); clearTimeout(t); t = setTimeout(() => ph.classList.remove('flash'), 700); });
+    } else b.addEventListener('click', toggle);
     new IntersectionObserver(([e]) => { if (e.isIntersecting && !held) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .4 }).observe(v);
+  });
+
+  // Core flow: each part jumps to its place in the clip, and the playing part is marked.
+  document.querySelectorAll('.flow-steps').forEach(list => {
+    const v = list.closest('.clip').querySelector('video'), bs = [...list.querySelectorAll('button')];
+    const mark = () => { const t = v.currentTime; let on = 0; bs.forEach((b, i) => { if (t >= +b.dataset.t) on = i; }); bs.forEach((b, i) => b.setAttribute('aria-current', i === on)); };
+    const jump = t => { v.currentTime = t; v.play().catch(() => {}); mark(); };
+    bs.forEach(b => b.addEventListener('click', () => {
+      const t = +b.dataset.t;
+      if (v.readyState >= 1) jump(t); else { v.addEventListener('loadedmetadata', () => jump(t), { once: true }); v.load(); }
+    }));
+    v.addEventListener('timeupdate', mark); mark();
   });
 
   // Lightbox. Arrow keys step through the images of one [data-gallery].
