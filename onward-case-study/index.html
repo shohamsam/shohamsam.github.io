@@ -272,7 +272,7 @@
     <a class="hero-cta" href="https://shohamsam.github.io/onward/" target="_blank" rel="noopener">Try the app yourself <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
   </div>
   <div class="hero-phones" aria-hidden="true">
-    <div class="phone"><img src="images/stack.webp" alt=""></div>
+    <div class="phone"><img src="images/stack.webp?v=2" alt=""></div>
     <div class="phone"><img src="images/dashboard.webp" alt=""></div>
   </div>
 </header>
@@ -418,7 +418,7 @@
     <div class="chapter-body">
       <p>Before the details, this is the core of the app, from adding a position to letting one go. Pick a part to jump to it.</p>
       <div class="clip clip--onphone">
-        <div class="phone"><video src="images/core-flow.mp4" poster="images/core-flow.webp" muted loop playsinline preload="none" aria-label="Screen recording: adding a position from a link, swiping between cards, expanding one, flipping it to the job description, and archiving one"></video></div>
+        <div class="phone"><video src="images/core-flow.mp4?v=2" poster="images/core-flow.webp?v=2" muted loop playsinline preload="none" aria-label="Screen recording: adding a position from a link, swiping between cards, expanding one, flipping it to the job description, and archiving one"></video></div>
         <div class="clip-text">
           <ol class="flow-steps" aria-label="Jump to a part of the clip">
             <li><button type="button" data-t="0"><span class="n">1</span><b>Add</b><small>Paste a job link. Onward fills in the company, the role, the logo and the job description.</small></button></li>
@@ -439,14 +439,14 @@
       <p>You just hung up with HR. They listed the hiring steps and you want them in now. A form that adds one step at a time is tiresome, and it asks for dates nobody has given you yet.</p>
       <p>So there is one field. You write what you remember, and the app splits it into steps on the phone. Suggestion chips fill the field when tapped.</p>
       <figure><div class="phones" style="--n:3" data-gallery>
-        <figure><div class="phone"><img data-zoom src="images/step-empty.webp" alt="Add a step sheet with one empty field and suggestion chips" loading="lazy"></div><figcaption>One field</figcaption></figure>
+        <figure><div class="phone"><img data-zoom src="images/step-empty.webp?v=2" alt="Add a step sheet with one empty field and suggestion chips" loading="lazy"></div><figcaption>One field</figcaption></figure>
         <figure><div class="phone"><img data-zoom src="images/step-text.webp" alt="Three steps typed in one sentence, with the line: 3 steps found, dates can wait" loading="lazy"></div><figcaption>Found as you type</figcaption></figure>
         <figure><div class="phone"><img data-zoom src="images/step-review.webp" alt="Check your steps: a list of three steps, each with Add date and remove" loading="lazy"></div><figcaption>You approve the list</figcaption></figure>
       </div></figure>
       <h3>The review step is a trust decision</h3>
       <p>The system does the parsing, but nothing is saved until you approve the list. Steps without a date are saved as planned and marked done later, and adding steps can be undone.</p>
       <div class="clip clip--onphone">
-        <div class="phone"><video src="images/addstep.mp4?v=2" poster="images/step-empty.webp" muted loop playsinline preload="none" aria-label="Typing three steps, reviewing them and saving"></video></div>
+        <div class="phone"><video src="images/addstep.mp4?v=3" poster="images/step-empty.webp?v=2" muted loop playsinline preload="none" aria-label="Typing three steps, reviewing them and saving"></video></div>
         <div class="clip-text"><h3>The whole flow</h3><p>The chips, spacing and type all come from the tokens, so a new screen looks like the rest of the app.</p></div>
       </div>
     </div>
@@ -474,24 +474,24 @@
       <p>The tint, the icon and the bar all follow where you are in the process. The bar now fills up to the current step instead of marking only that step. Later, the Dashboard took the same palette.</p>
       <div class="wide stages" data-gallery>
         <figure><div class="tile tile--card"><img data-zoom src="images/card-applied.webp" alt="Applied card in gray" loading="lazy"></div><figcaption>Applied</figcaption></figure>
-        <figure><div class="tile tile--card"><img data-zoom src="images/card-call.webp" alt="Recruiter call card in blue" loading="lazy"></div><figcaption>Call</figcaption></figure>
-        <figure><div class="tile tile--card"><img data-zoom src="images/card-interview.webp" alt="Interview card in purple" loading="lazy"></div><figcaption>Interview</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-call.webp?v=2" alt="Recruiter call card in blue" loading="lazy"></div><figcaption>Call</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-interview.webp?v=2" alt="Interview card in purple" loading="lazy"></div><figcaption>Interview</figcaption></figure>
         <figure><div class="tile tile--card"><img data-zoom src="images/card-assignment.webp" alt="Home assignment card in teal" loading="lazy"></div><figcaption>Home assignment</figcaption></figure>
-        <figure><div class="tile tile--card"><img data-zoom src="images/card-offer.webp" alt="Offer card in plum" loading="lazy"></div><figcaption>Offer</figcaption></figure>
+        <figure><div class="tile tile--card"><img data-zoom src="images/card-offer.webp?v=2" alt="Offer card in plum" loading="lazy"></div><figcaption>Offer</figcaption></figure>
       </div>
       <h3>Drag it down to let it go</h3>
       <p>Swiping sideways only browses. Dragging a card down archives it, like chucking it away. The armed state started as a strong red, and on seeing it I asked to soften it:</p>
       <p class="quote">"The really dark red is a little bit of an overkill; we can always unarchive it."</p>
       <div class="pair" data-gallery>
         <figure><div class="tile tile--zone"><img data-zoom src="images/zone-before.webp" alt="First version: a strong red glow with white text" loading="lazy"></div><figcaption>First version</figcaption></figure>
-        <figure><div class="tile tile--zone"><img data-zoom src="images/drag-armed.webp" alt="Softened: a pale red glow with dark red text" loading="lazy"></div><figcaption>Softened</figcaption></figure>
+        <figure><div class="tile tile--zone"><img data-zoom src="images/drag-armed.webp?v=2" alt="Softened: a pale red glow with dark red text" loading="lazy"></div><figcaption>Softened</figcaption></figure>
       </div>
       <div class="clip clip--onphone">
-        <div class="phone"><video src="images/archive.mp4?v=2" poster="images/drag-primed.webp" muted loop playsinline preload="none" aria-label="Dragging a card down to archive it and choosing a reason"></video></div>
+        <div class="phone"><video src="images/archive.mp4?v=3" poster="images/drag-primed.webp?v=2" muted loop playsinline preload="none" aria-label="Dragging a card down to archive it and choosing a reason"></video></div>
         <div class="clip-text"><h3>Nothing is saved until you say why</h3><p>Letting go opens a question, What happened?, and "Keep it" is always there. Then a full-screen line, steady rather than cheerful. There is a button for archiving too, so the gesture is never the only way.</p></div>
       </div>
       <div class="clip clip--onphone">
-        <div class="phone"><video src="images/flip.mp4?v=2" poster="images/description.webp" muted loop playsinline preload="none" aria-label="Flipping a card to read the job description on its back"></video></div>
+        <div class="phone"><video src="images/flip.mp4?v=3" poster="images/description.webp?v=2" muted loop playsinline preload="none" aria-label="Flipping a card to read the job description on its back"></video></div>
         <div class="clip-text"><h3>The job description, on the back</h3><p>Onward reads the description from the job link and keeps it on the back of the card. At first it all came in as flat text. Now it has headers, so it's easier to scan.</p></div>
       </div>
     </div>
@@ -521,7 +521,7 @@
         </div>
       </div>
       <div class="clip clip--onphone">
-        <div class="phone"><video src="images/dashboard.mp4?v=2" poster="images/dashboard.webp" muted loop playsinline preload="none" aria-label="Scrolling the Dashboard and opening its full pages, with each tap shown as a purple circle"></video></div>
+        <div class="phone"><video src="images/dashboard.mp4?v=3" poster="images/dashboard.webp" muted loop playsinline preload="none" aria-label="Scrolling the Dashboard and opening its full pages, with each tap shown as a purple circle"></video></div>
         <div class="clip-text"><h3>From a number to a company</h3><p>Every chart opens to a full page, and from there to the card behind it. The Dashboard only reads. It never changes your data.</p></div>
       </div>
     </div>
@@ -533,7 +533,7 @@
     <div class="chapter-body">
       <p>Once I decided to share Onward, a new person would open it to an empty screen. My idea was a stack of cards, each about a different area of the app, so swiping through them is the lesson.</p>
       <div class="clip clip--onphone">
-        <div class="phone"><video src="images/tour.mp4?v=3" data-rate="1.25" poster="images/tour-1.webp" muted loop playsinline preload="none" aria-label="Swiping through the welcome tour cards"></video></div>
+        <div class="phone"><video src="images/tour.mp4?v=4" data-rate="1.25" poster="images/tour-1.webp" muted loop playsinline preload="none" aria-label="Swiping through the welcome tour cards"></video></div>
         <div class="clip-text"><h3>No sign-up, no sample data</h3><p>No account, no made-up positions and no tooltips. The deck disappears when the first position is saved, and Settings can show it again.</p></div>
       </div>
       <h3>Start with the feeling</h3>
@@ -658,6 +658,7 @@
       : '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg>Pause clip';
       b.setAttribute('aria-label', v.paused ? 'Play clip' : 'Pause clip'); };
     ['play', 'pause'].forEach(e => v.addEventListener(e, sync)); sync();
+    v.addEventListener('play', () => { held = false; }); // any play, a jump included, lets scrolling resume it again
     const toggle = () => { if (v.paused) { held = false; v.play(); } else { held = true; v.pause(); } };
     if (clip.classList.contains('clip--onphone')) {
       // The whole screen plays and pauses. Shown on hover, while paused, or briefly after a tap.
