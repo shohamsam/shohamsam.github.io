@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <script src="./compare-viewer.js" defer></script>
+<script src="./runtime-illustration.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -97,6 +98,10 @@ a:hover { color: #0d3ea8; }
   </div>
   <div style="width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 22px;">
     <p style="margin: 0; font-size: 17px; line-height: 1.75;">The goal was to transition Codefresh from a sales-led motion to product-led growth. <strong style="color: #0d1117; font-weight: 600;">The primary blocker to value: successfully installing the GitOps Runtime.</strong></p>
+    <p style="margin: 0; font-size: 17px; line-height: 1.75;">The Runtime is the piece of Codefresh that customers install on their own servers. It watches the team's code, puts each new version live, and reports back so the team can follow every release in Codefresh. Here's one small change, from a developer to every customer:</p>
+  </div>
+  <div data-runtime-illustration aria-label="Illustration: a developer changes the checkout button in the code, the Runtime syncs it to the cluster, every customer's app shows the new button, and Codefresh marks it synced." role="img" style="margin: 24px 0 32px;"></div>
+  <div style="width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 22px;">
     <p style="margin: 0; font-size: 17px; line-height: 1.75;">Without a Runtime on the customer's Kubernetes cluster, Codefresh can't connect to their infrastructure — every failed installation is a customer who never activates.</p>
     <div style="height: 1px; background: #e7e5e4; margin: 16px 0;"></div>
     <div style="display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e7e5e4; font-size: 15px;"><span style="color: #6b7280;">My role</span><span style="color: #0d1117; font-weight: 500;">Senior Product Designer (end-to-end)</span></div>
