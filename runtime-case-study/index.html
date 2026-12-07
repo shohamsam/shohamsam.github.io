@@ -19,6 +19,16 @@ body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: #ffff
 a { color: #1a56db; }
 a:hover { color: #0d3ea8; }
 ::selection { background: #dbe6fd; }
+/* Phones: the layout is set inline for desktop, so these override it. */
+@media (max-width: 760px) {
+  nav { padding: 0 20px !important; }
+  nav > div { display: none !important; } /* section links don't fit; "Works" stays */
+  header, section { padding-left: 20px !important; padding-right: 20px !important; }
+  [style*="minmax(340px"], [style*="minmax(380px"], [style*="minmax(260px, 320px)"], [style*="1fr minmax(280px"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+  }
+}
 </style>
 </helmet>
 
