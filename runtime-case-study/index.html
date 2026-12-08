@@ -6,6 +6,7 @@
 <script src="./support.js"></script>
 <script src="./compare-viewer.js" defer></script>
 <script src="./runtime-illustration.js" defer></script>
+<script src="./locks-illustration.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -335,17 +336,14 @@ a:hover { color: #0d3ea8; }
   <div style="width: 100%; max-width: 1080px; height: 1px; background: #e7e5e4; margin: 48px 0 24px;"></div>
 
   <!-- 2. Stepper anatomy -->
-  <div style="width: 100%; max-width: 880px; display: grid; grid-template-columns: minmax(260px, 320px) 1fr; gap: 56px; align-items: start;">
-  <div style="order: 2; display: flex; flex-direction: column; gap: 14px;">
+  <div style="width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center; gap: 36px;">
+  <div style="width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 14px;">
     <h3 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; color: #0d1117;">2. The anatomy of the stepper</h3>
     <blockquote style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; color: #0d1117;">"The flow felt endless. I gave users a map."</blockquote>
     <p style="margin: 0; font-size: 17px; line-height: 1.75;">The stepper isn't just a progress bar — its structure encodes the mental model. Steps are grouped into two named phases that mirror the tool boundary: <strong style="color: #0d1117; font-weight: 600;">Setup &amp; Installation</strong> happens through Codefresh and the terminal; <strong style="color: #0d1117; font-weight: 600;">Configuration &amp; Management</strong> happens after the Runtime is alive. The break between phases sits exactly where responsibility shifts — when the Helm command leaves the UI and enters the cluster.</p>
     <p style="margin: 0; font-size: 17px; line-height: 1.75;">This grouping also solved error attribution. When something failed, users previously couldn't tell whether the problem was a wrong config value, a failed command, or a cluster issue. With distinct steps, each failure has an address: it happened <em>here</em>, in <em>this</em> step, for <em>this</em> reason.</p>
   </div>
-  <div style="order: 1; display: flex; flex-direction: column; gap: 10px;">
-    <div onClick="{{ zoom }}" style="border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(13,17,23,0.06), 0 10px 24px -8px rgba(13,17,23,0.14), 0 28px 56px -16px rgba(13,17,23,0.18); cursor: zoom-in;"><img src="assets/crop/stepper.png" alt="The stepper: two named phases, numbered finite steps" style="width: 100%; display: block;"></div>
-    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6b7280; text-align: center;">Two named phases, finite numbered steps — the whole journey visible at once.</p>
-  </div>
+  <div data-locks-illustration role="group" aria-label="Interactive illustration: the installation stepper next to the three systems the Runtime needs access to. Each step opens part of a lock on the customer's servers, their code or Codefresh."></div>
   </div>
 
   <div style="width: 100%; max-width: 1080px; height: 1px; background: #e7e5e4; margin: 48px 0 24px;"></div>
