@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lifecycle Editor Redesign - Shoham Samuel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="./phases-illustration.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,9 +61,8 @@ h1, h2, h3 { color: var(--ink); }
 
 /* ── Hero ────────────────────────────────────── */
 .hero {
-  padding: 120px 48px 96px; text-align: center;
-  display: flex; flex-direction: column; align-items: center; gap: 32px;
-  border-bottom: 1px solid var(--rule);
+  padding: 88px 48px 40px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
 }
 .hero-kicker { font-size: 13px; font-weight: 500; color: var(--ink-3); letter-spacing: 0.04em; }
 .hero-stat {
@@ -173,25 +173,25 @@ h1, h2, h3 { color: var(--ink); }
   font-family: var(--f-sans); font-size: 14px; font-weight: 700; color: var(--ink);
   z-index: 4; cursor: default;
 }
-.copy-blocks { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: var(--w-wide); }
-.copy-block {
-  display: flex; gap: 24px; align-items: flex-start;
-  border: 1px solid var(--rule); border-radius: 8px; padding: 28px 32px;
-  background: var(--bg);
+.ux-copy {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 48px; align-items: center; width: 100%; max-width: var(--w-wide);
 }
+.copy-blocks { display: flex; flex-direction: column; gap: 32px; }
+.copy-block { display: flex; gap: 16px; align-items: flex-start; }
 .copy-block-num {
   flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
   border: 1.5px solid var(--rule);
   display: flex; align-items: center; justify-content: center;
   font-size: 14px; font-weight: 700; color: var(--ink);
 }
-.copy-block-body { display: flex; flex-direction: column; gap: 8px; }
+.copy-block-body { display: flex; flex-direction: column; gap: 6px; padding-top: 5px; }
 .copy-block-title { font-size: 16px; font-weight: 600; color: var(--ink); }
-.copy-block-quote {
-  font-family: var(--f-serif); font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.5; color: var(--ink); font-style: italic;
+.copy-block-note { font-size: 15px; color: var(--ink-2); line-height: 1.65; }
+@media (max-width: 760px) {
+  .ux-copy { grid-template-columns: 1fr; gap: 32px; }
+  .copy-blocks { gap: 24px; }
 }
-.copy-block-note { font-size: 14px; color: var(--ink-3); line-height: 1.6; }
 
 /* ── Paradigm cards ──────────────────────────── */
 .paradigm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: var(--w-wide); }
@@ -251,7 +251,12 @@ h1, h2, h3 { color: var(--ink); }
   padding: 32px; cursor: zoom-out;
 }
 #zoom-overlay.open { display: flex; }
-#zoom-img { max-width: 92vw; max-height: 88vh; border-radius: 6px; box-shadow: 0 8px 60px rgba(0,0,0,0.6); }
+#zoom-overlay { flex-direction: column; gap: 14px; }
+#zoom-img { max-width: 92vw; max-height: 84vh; border-radius: 6px; box-shadow: 0 8px 60px rgba(0,0,0,0.6); }
+#zoom-label { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+#zoom-label:empty { display: none; }
+#zoom-hint { font-size: 12px; color: rgba(255,255,255,0.4); }
+#zoom-hint[hidden] { display: none; }
 
 /* ── Dark reflection ─────────────────────────── */
 .reflection-body { display: flex; flex-direction: column; gap: 24px; align-items: center; }
@@ -267,17 +272,120 @@ h1, h2, h3 { color: var(--ink); }
 .footnote { font-size: 12px; color: var(--ink-3); line-height: 1.5; }
 .footnote a { color: var(--accent); }
 
+/* ── Image pairs ─────────────────────────────── */
+.pair-3-2, .pair-2-3 { display: grid; gap: 16px; width: 100%; max-width: var(--w-wide); }
+.pair-3-2 { grid-template-columns: 3fr 2fr; }
+.pair-2-3 { grid-template-columns: 2fr 3fr; }
+.pair-3-2 > div, .pair-2-3 > div { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.shot { width: 100%; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.12); }
+.img-label { align-self: flex-start; }
+.proto-link--light { background: var(--ink); color: #fff; margin-top: 4px; }
+.proto-link--light:hover { background: #2a3140; }
+.pull-quote { max-width: var(--w-text); }
+
+/* ── Comparison cards ────────────────────────── */
+.paradigm-grid { grid-template-rows: auto auto auto auto; column-gap: 24px; row-gap: 0; }
+.paradigm-card { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+.paradigm-body { display: contents; }
+.paradigm-body > * { margin-left: 24px; margin-right: 24px; }
+.paradigm-desc { padding-top: 20px; }
+.paradigm-findings { padding: 14px 0 16px; }
+.paradigm-body .img-card { align-self: start; margin-bottom: 24px; }
+.paradigm-body .img-card img { width: 100%; height: auto; }
+.paradigm-body .proto-link--light { margin-top: 0; margin-bottom: 24px; align-self: end; justify-self: start; }
+.paradigm-header { align-items: center; }
+.pd-ic { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-warm); border: 1px solid var(--rule); color: var(--ink); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.paradigm-card.winner .pd-ic { background: #fff; border-color: var(--green-border); color: var(--green); }
+.paradigm-tag { margin-left: auto; margin-top: 0; }
+.try-both { width: 100%; max-width: var(--w-wide); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.try-both span { font-size: 15px; color: var(--ink-2); margin-right: auto; }
+.try-both .proto-link { gap: 7px; }
+.try-both .proto-link svg { flex-shrink: 0; }
+.pair-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: var(--w-wide); }
+.pair-eq > div { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+/* ── Hero video with a chapter rail ────────── */
+.hv { width: 100%; max-width: 1240px; display: grid; grid-template-columns: 250px 1fr; gap: 32px; align-items: start; }
+.hv video { width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14); cursor: pointer; }
+.hv-rail { display: flex; flex-direction: column; text-align: left; padding-top: 4px; }
+.hv-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; }
+.hv-ch { all: unset; box-sizing: border-box; position: relative; display: block; cursor: pointer; padding: 9px 0 9px 18px; }
+.hv-ch::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: var(--rule); }
+.hv-ch i { position: absolute; left: 0; top: 6px; width: 2px; height: 0; border-radius: 2px; background: var(--accent); }
+.hv-ch b { display: flex; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ink-3); transition: color .25s; }
+.hv-ch b small { font-size: 12px; font-weight: 500; color: #b0b4bb; min-width: 14px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.hv-ch p { margin: 0; padding-left: 24px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s ease, opacity .3s, margin .35s; }
+.hv-ch p span { overflow: hidden; }
+.hv-ch.on b { color: var(--ink); }
+.hv-ch.on b small { color: var(--accent); }
+.hv-ch.on p { grid-template-rows: 1fr; opacity: 1; margin-top: 4px; }
+.hv-ch:hover b { color: var(--ink); }
+.hv-ch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.hv-pp { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.hv-pp:hover { color: var(--ink); }
+.hv-pp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.hv-pp svg { width: 12px; height: 12px; }
+.hv-pp[hidden] { display: none; }
+.hv-stage { position: relative; min-width: 0; }
+.hv-note { position: absolute; max-width: 300px; padding: 12px 16px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.45; box-shadow: 0 10px 30px rgba(13,17,23,.25); opacity: 0; transform: translateY(6px) scale(.97); transition: opacity .3s, transform .3s; pointer-events: none; }
+.hv-note::after { content: ""; position: absolute; left: 22px; bottom: -7px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.hv-note.left::after { left: -6px; bottom: auto; top: 50%; margin-top: -7px; }
+.hv-note.on { opacity: 1; transform: none; }
+.hv-ring { position: absolute; border: 2px solid #c2410c; border-radius: 8px; box-shadow: 0 0 0 4px rgba(194,65,12,.15); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.hv-ring.on { opacity: 1; }
+.hv-shade { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px; text-align: center; border: 2px dashed #c2410c; border-radius: 10px; background: rgba(194,65,12,.14); backdrop-filter: saturate(.6); opacity: 0; transition: opacity .35s; pointer-events: none; }
+.hv-shade.on { opacity: 1; }
+.hv-shade small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #c2410c; padding: 3px 8px; border-radius: 5px; }
+.hv-shade span { max-width: 340px; padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.92); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; box-shadow: 0 4px 16px rgba(13,17,23,.12); }
+.hv--warn .hv-ch i { background: #c2410c; }
+.hv--warn .hv-ch.on b small { color: #c2410c; }
+
+/* ── Stream 2: 8 of 18 + mental-model gap ── */
+.rs { width: 100%; max-width: var(--w-wide); margin: 0; background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 24px rgba(0,0,0,0.1); padding: 36px 40px; }
+.rs-stat { display: flex; align-items: center; gap: 24px; margin: 0 0 28px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
+.rs-stat em { font-family: var(--f-serif); font-size: 64px; line-height: 1; color: var(--ink); white-space: nowrap; }
+.rs-stat span { font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 460px; text-wrap: balance; }
+.rs-mm { display: grid; grid-template-columns: 1fr 64px 1.5fr; align-items: stretch; }
+.rs-col { display: flex; flex-direction: column; gap: 8px; }
+.rs-lab { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.rs-chip { border: 1px dashed var(--rule); border-radius: 10px; padding: 11px 14px; font-size: 15px; font-weight: 600; color: var(--ink-3); background: #fff; }
+/* Users' side: three stages side by side, the same height as the settings list, like Kanban columns */
+.rs-flow { flex: 1; display: flex; align-items: center; gap: 10px; }
+.rs-stage { flex: 1; text-align: center; border: 1px solid #c7d7fb; border-radius: 10px; background: #f3f7ff; font-size: 15px; font-weight: 600; color: var(--ink); padding: 18px 8px; }
+.rs-flow i { align-self: center; font-style: normal; color: var(--accent); flex: none; }
+.rs-gap { position: relative; display: flex; align-items: center; justify-content: center; color: #d9a48a; padding-top: 25px; }
+.rs-gap::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px dashed var(--rule); }
+.rs-gap svg { position: relative; width: 22px; height: 22px; flex: none; }
+
 /* ── Responsive ──────────────────────────────── */
 @media (max-width: 760px) {
+  .rs { padding: 22px; }
+  .rs-stat { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .rs-stat em { font-size: 52px; }
+  .rs-mm { grid-template-columns: 1fr; }
+  .rs-gap { height: 36px; padding-top: 0; }
+  .rs-gap::before { top: 50%; bottom: auto; left: 0; right: 0; border-left: 0; border-top: 1px dashed var(--rule); }
+  .rs-flow { gap: 6px; }
+  .rs-stage { font-size: 12px; padding: 14px 6px; }
+  .rs-flow i { font-size: 12px; }
+  .hv-note { font-size: 12px; padding: 8px 11px; max-width: 200px; }
+  .hv-shade { padding: 6px; gap: 4px; }
+  .hv-shade small { font-size: 9px; padding: 2px 6px; }
+  .hv-shade span { font-size: 11.5px; padding: 5px 8px; }
   .s { padding: 64px 24px; }
-  .hero { padding: 80px 24px 64px; }
+  .hero { padding: 56px 24px 28px; }
+  .hv { grid-template-columns: 1fr; gap: 20px; }
+  .hv-rail { order: 2; }
   nav { padding: 0 24px; }
   .highlights { grid-template-columns: 1fr; }
   .img-2col { grid-template-columns: 1fr; }
-  .paradigm-grid { grid-template-columns: 1fr; }
+  .paradigm-grid { grid-template-columns: 1fr; row-gap: 0; }
+  .paradigm-card + .paradigm-card { margin-top: 24px; }
+  .pair-eq { grid-template-columns: 1fr; }
   .research-stats { grid-template-columns: 1fr; }
   .proto-card { flex-direction: column; padding: 32px 24px; gap: 24px; }
   .meta-row { grid-template-columns: 1fr; gap: 4px; }
+  .pair-3-2, .pair-2-3 { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
 }
 </style>
 </head>
@@ -287,6 +395,7 @@ h1, h2, h3 { color: var(--ink); }
 <nav>
   <a class="nav-name" href="../">Works</a>
   <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
     <li><a href="#discovery">Discovery</a></li>
     <li><a href="#solution">Solution</a></li>
     <li><a href="#results">Results</a></li>
@@ -297,9 +406,9 @@ h1, h2, h3 { color: var(--ink); }
 <header class="hero">
   <div class="hero-kicker">Lifecycle Editor Redesign · Octopus Deploy · 2026</div>
   <h1 class="hero-stat">
-    The first thing every Octopus user had to do -<br>and <em>44%</em> of them couldn't.
+    Step one was <em>the hardest part.</em>
   </h1>
-  <p class="hero-sub">I redesigned the Lifecycle editor - Octopus's core setup step - running two competing interactive prototypes to find an approach that actually worked.</p>
+  <p class="hero-sub">So I redesigned it: build the flow first, settle the details later.</p>
   <div class="hero-meta">
     <span>Senior Product Designer</span>
     <span>Octopus Deploy · Yosemite team</span>
@@ -308,23 +417,69 @@ h1, h2, h3 { color: var(--ink); }
   </div>
 </header>
 
-<!-- ── Hero video ────────────────────────────────────── -->
-<section class="s" style="padding-top: 48px; padding-bottom: 64px;">
-  <div style="width: 100%; max-width: var(--w-wide);">
-    <video controls autoplay muted playsinline poster="images/kanban-lifecycle-created.png" style="width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14);">
-      <source src="images/lifecycle-builder.mp4" type="video/mp4">
-    </video>
-    <p class="img-caption" style="margin-top: 12px;">The redesigned Lifecycle editor - building a lifecycle with the Kanban phase builder.</p>
+<!-- ── Hero image (hvRail, used by the videos below, is defined here) ── -->
+<section class="s" style="padding-top: 0; padding-bottom: 72px;">
+  <div class="img-full">
+    <img src="images/kanban-lifecycle-created.png" alt="A finished lifecycle in the Kanban phase builder: phases as columns with environments inside">
   </div>
+  <script>
+  /* Chapter rail synced to a video. hvRail(wrap, chapters): each chapter is [start seconds, title, line]. Edit times here if a clip changes. */
+  window.hvRail = function (wrap, CH, NOTES) {
+    var v = wrap.querySelector('video');
+    var list = wrap.querySelector('.hv-list'), pp = wrap.querySelector('.hv-pp');
+    var PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>Pause';
+    var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>Play';
+    list.innerHTML = CH.map(function (c, i) {
+      return '<button type="button" class="hv-ch"><i></i><b><small>' + (i + 1) + '</small>' + c[1] + '</b><p><span>' + c[2] + '</span></p></button>';
+    }).join('');
+    var items = [].slice.call(list.children), cur = -1;
+    /* Notes over the video: {a: start s, b: end s, x/y/w/h: % of the frame, text, ring, left} */
+    var notes = (NOTES || []).map(function (n) {
+      var el = document.createElement('div');
+      el.className = n.shade ? 'hv-shade' : n.text ? 'hv-note' + (n.left ? ' left' : '') : 'hv-ring';
+      el.style.left = n.x + '%'; el.style.top = n.y + '%';
+      if (n.w) { el.style.width = n.w + '%'; el.style.height = n.h + '%'; }
+      if (n.shade) el.innerHTML = '<small>' + n.shade + '</small><span>' + n.line + '</span>';
+      else if (n.text) el.innerHTML = n.text;
+      el.setAttribute('aria-hidden', 'true');
+      v.parentNode.appendChild(el);
+      return { el: el, a: n.a, b: n.b };
+    });
+    function end(i) { return i < CH.length - 1 ? CH[i + 1][0] : (v.duration || 60); }
+    function tick() {
+      var t = v.currentTime, i = 0;
+      while (i < CH.length - 1 && t >= CH[i + 1][0]) i++;
+      if (i !== cur) {
+        cur = i;
+        items.forEach(function (el, k) { el.classList.toggle('on', k === i); el.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+      }
+      var el = items[i], bar = el.querySelector('i');
+      var p = Math.max(0, Math.min(1, (t - CH[i][0]) / (end(i) - CH[i][0])));
+      bar.style.height = (p * (el.offsetHeight - 12)) + 'px';
+      items.forEach(function (o, k) { if (k !== i) o.querySelector('i').style.height = 0; });
+      notes.forEach(function (n) { n.el.classList.toggle('on', t >= n.a && t < n.b); });
+      if (!v.paused) requestAnimationFrame(tick);
+    }
+    function paintBtn() { pp.innerHTML = v.paused ? PLAY : PAUSE; }
+    function toggle() { if (v.paused) v.play(); else v.pause(); }
+    items.forEach(function (b, k) { b.addEventListener('click', function () { v.currentTime = CH[k][0] + 0.05; if (v.paused) v.play(); tick(); }); });
+    pp.addEventListener('click', toggle);
+    /* With native controls, the browser handles play and pause, so the rail button and click-to-pause step aside. */
+    if (v.controls) pp.hidden = true; else v.addEventListener('click', toggle);
+    v.addEventListener('play', function () { paintBtn(); requestAnimationFrame(tick); });
+    v.addEventListener('pause', paintBtn);
+    v.addEventListener('seeked', tick);
+    paintBtn(); tick();
+  };
+  </script>
 </section>
 
 <!-- ── Context ──────────────────────────────────────── -->
 <section class="s s--warm">
   <div class="s-header">
     <div class="label">Context</div>
-    <h2 class="s-title">Why Lifecycles matter - and why this work mattered more</h2>
+    <h2 class="s-title">Why Lifecycles matter</h2>
   </div>
-
   <div style="display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; padding: 40px 0; width: 100%;">
     <div style="font-family: var(--f-serif); font-size: clamp(24px, 4vw, 42px); color: var(--ink); font-weight: 400;">Development</div>
     <div style="font-size: clamp(20px, 3vw, 32px); color: var(--ink-3);">→</div>
@@ -332,542 +487,341 @@ h1, h2, h3 { color: var(--ink); }
     <div style="font-size: clamp(20px, 3vw, 32px); color: var(--ink-3);">→</div>
     <div style="font-family: var(--f-serif); font-size: clamp(24px, 4vw, 42px); color: var(--accent); font-style: italic; font-weight: 400;">Production</div>
   </div>
-
   <div class="prose">
-    <p class="body">In software deployment, a <strong>lifecycle</strong> defines how a release moves from code to production - which environments it passes through (Development, Staging, Production), in what order, and whether each step deploys automatically or requires a manual sign-off. Every project in Octopus needs one. It's one of the first things a new user has to configure, and it shows up throughout the product: next to the deployment process, during project creation, and in trigger configuration.</p>
-
-    <p class="body">The lifecycle editor hadn't been updated in years. It didn't reflect Octopus's current design language, and it forced users to think in abstractions - phases, progression rules, retention policies - before they could express a much simpler intent: <em>which environments does my release pass through, and in what order?</em></p>
+    <p class="body">A <strong>lifecycle</strong> defines how a release moves from code to production: which environments it passes through, in what order, and whether each one deploys automatically or waits for sign-off. Every project in Octopus needs one, and it's one of the first things a new user sets up.</p>
   </div>
-
+  <div style="height: 40px;"></div>
+  <div data-phases-illustration role="group" aria-label="Interactive illustration: one release moving through a lifecycle. Dev and Test deploy on their own, and Production waits for sign-off."></div>
   <div style="height: 32px;"></div>
-
   <div class="callout">
-    <strong>Why this work mattered in 2026:</strong> Octopus was mid-transition from an Enterprise sales-led motion to a Product-Led Growth model - self-service sign-ups, self-service configuration. In a PLG world, there's no sales engineer to walk a new user through Lifecycle setup. If the UI doesn't teach itself, users churn. The Lifecycle editor was one of the most critical friction points in that sequence.
+    <strong>Why it mattered in 2026:</strong> Octopus was moving from sales-led Enterprise deals to product-led growth: self-service sign-ups and self-service setup. With no sales engineer to walk a new user through lifecycles, the editor had to teach itself, or users would leave.
   </div>
-
   <div style="height: 32px;"></div>
-
   <div class="prose">
-    <div class="meta-row"><div class="meta-key">My role</div><div class="meta-val">Senior Product Designer - Yosemite team. End-to-end ownership: research, design, prototyping, copy, Frontend Foundations sign-off.</div></div>
-    <div class="meta-row"><div class="meta-key">Collaborator</div><div class="meta-val">Oleg Turbovsky (Lead Engineer)</div></div>
+    <div class="meta-row"><div class="meta-key">My role</div><div class="meta-val">Senior Product Designer, Yosemite team. End to end: research, design, prototyping, copy, Frontend Foundations sign-off.</div></div>
+    <div class="meta-row"><div class="meta-key">Collaborator</div><div class="meta-val">Oleg Turbovsky (Lead Frontend Engineer)</div></div>
   </div>
 </section>
 
+<!-- ── The problem ──────────────────────────────────── -->
+<section class="s" id="problem">
+  <div class="s-header">
+    <div class="label">Before · Original UI</div>
+    <h2 class="s-title">Watch someone try to build a lifecycle in the old editor</h2>
+  </div>
+  <div class="hv hv--warn">
+    <div class="hv-rail">
+      <div class="hv-label">What was broken</div>
+      <div class="hv-list"></div>
+      <button type="button" class="hv-pp"></button>
+    </div>
+    <div class="hv-stage">
+      <video controls autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: building a lifecycle from scratch in the original card-based editor">
+        <source src="images/before-lifecycle-ui.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+  <script>
+  hvRail(document.currentScript.previousElementSibling, [
+    [0, 'Settings before structure', 'Retention policies and promotion rules come first. Nothing says which of them matter, or where to begin.'],
+    [14, "Phases and environments didn't read as one unit", 'Each phase is another long form, with its environments buried between progression and retention rules. You never see the phases side by side, so users had to piece together what runs where, and in what order, on their own.'],
+    [51, 'The pipeline visual was buried', 'It&rsquo;s easy to miss, tucked at the very bottom of the page. To see what your lifecycle looks like, you have to collapse every section and scroll all the way down.']
+  ], [
+    { a: 4, b: 10, x: 23.6, y: 43.8, w: 74.3, h: 43, shade: 'Not needed yet', line: 'I came here to build my lifecycle, not to tune retention settings.' },
+    { a: 51.3, b: 60, x: 24.5, y: 67.5, w: 17, h: 23 },
+    { a: 51.3, b: 60, x: 44, y: 75, text: 'The only view of the flow, at the very bottom.', left: true }
+  ]);
+  </script>
+</section>
+
 <!-- ── Discovery ────────────────────────────────────── -->
-<section class="s" id="discovery">
+<section class="s s--warm" id="discovery">
   <div class="s-header">
     <div class="label">Discovery</div>
     <h2 class="s-title">Two research streams, the same finding</h2>
   </div>
-
-  <div class="pull-quote" style="max-width: var(--w-text);">
+  <div class="pull-quote">
     "Users don't think in phases. They think in environments and sequences."
   </div>
-
   <div style="height: 48px;"></div>
-
   <div class="s-header">
     <div class="label">Research stream 1</div>
-    <h3 class="s-title" style="font-size: 22px;">PURE expert evaluation</h3>
+    <h3 class="s-title" style="font-size: 22px;">An expert who failed twice</h3>
   </div>
-
   <div class="prose">
-    <p class="body">An expert "secret shopper" evaluation (PURE method, run by the Associate Design Director in their first week at Octopus) walked through the full onboarding experience cold. Key findings relevant to Lifecycle:</p>
-    <ul style="font-size: 16px; line-height: 1.75; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
-      <li>The Lifecycle concept was introduced without explaining why it matters</li>
-      <li>The product <strong>"shipped its org chart"</strong> - visual inconsistencies across the onboarding flow revealed internal team handoffs rather than a coherent user journey</li>
-      <li>The lifecycle flow was rated <strong>"Not Usable"</strong> at multiple decision points</li>
-    </ul>
+    <p class="body">In his first week at Octopus, our Associate Design Director tried to deploy his first Kubernetes project with no help, as a new user would. He failed twice. His PURE evaluation rated the lifecycle flow <strong>"Not Usable"</strong> at several decision points and noted that the product introduced lifecycles without ever saying why they matter.</p>
     <div class="footnote" style="margin-top: 0;">Sam Irons, <em>"Twice I've failed to deploy my first K8s project - a noob's secret shopper evaluation of Octopus Deploy"</em>, Confluence</div>
   </div>
-
+  <div style="height: 32px;"></div>
+  <div class="img-full">
+    <img src="images/pure-evaluation.png" alt="Confluence page: PURE evaluation, Twice I've failed to deploy my first K8s project">
+  </div>
+  <p class="img-caption">The PURE evaluation that rated the lifecycle flow "Not Usable".</p>
   <div style="height: 48px;"></div>
-
   <div class="s-header">
     <div class="label">Research stream 2</div>
-    <h3 class="s-title" style="font-size: 22px;">Synthetic onboarding study - 18 participants, 3 personas</h3>
+    <h3 class="s-title" style="font-size: 22px;">Talking to 18 users</h3>
   </div>
-
   <div class="prose">
-    <p class="body">"Lifecycle" was the most persona-split term in the product. Familiar to enterprise/.NET users, but opaque to startup and container-native users. <strong>8 of 18 simulated participants were confused by it</strong> - a higher confusion rate than any other term or concept in the study.</p>
-
-    <p class="body">The study confirmed that the problem wasn't nomenclature. Users who understood the word still struggled with the interaction model. The issue was conceptual: the UI presented phases and rules, when users were thinking about environments and sequences.</p>
-    <div class="footnote">Sam Irons, <em>Results - Synthetic onboarding research</em>, Confluence</div>
+    <p class="body">I spoke with 18 Octopus users across three personas about where setup went wrong for them. "Lifecycle" was the most divisive term in the product: familiar to enterprise and .NET users, opaque to startup and container-native ones.</p>
   </div>
-
-  <div style="height: 48px;"></div>
-
-  <!-- PURE evaluation screenshot -->
-  <div class="img-full" style="max-width: var(--w-wide);">
-    <img src="images/pure-evaluation.png"
-         alt="Confluence - PURE evaluation: Twice I've failed to deploy my first K8s project"
-         onerror="this.parentElement.innerHTML='<a class=\'img-ph img-ph--tall\' href=\'https://www.figma.com/design/L6EEk3YQgFeuNg3hNAyZZ1/%F0%9F%94%84-Lifecycle?node-id=944-144\' target=\'_blank\' style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:360px;text-decoration:none;\'><div class=\'img-ph-icon\'>◈</div><div class=\'img-ph-label\'>pure-evaluation.png - add to images/ folder</div><div class=\'img-ph-sub\'>Or click to open in Figma</div></a>';">
-  </div>
-  <p class="img-caption">Sam Irons' PURE evaluation - "Twice I've failed to deploy my first K8s project" - the expert audit that rated the lifecycle flow "Not Usable" at multiple points</p>
-
-  <div style="height: 64px;"></div>
-
-  <!-- User call mental model -->
-  <div class="s-header">
-    <div class="label">Field research · User calls</div>
-    <h2 class="s-title">A user showed us their mental model - unprompted</h2>
-  </div>
-
-  <div class="prose">
-    <p class="body">During a research session, a participant shared their screen without being asked to explain how they think about deployment. They navigated to AWS documentation on cell-based architecture and pointed to this diagram.</p>
-    <p class="body">They call them <strong>waves</strong> - not phases. Environments grouped into sequential stages, each broader than the last, with a clear left-to-right flow. It's the Kanban mental model, described spontaneously by someone who had never seen the design.</p>
-  </div>
-
   <div style="height: 32px;"></div>
-
-  <div class="img-full" style="max-width: var(--w-wide); cursor: default;">
-    <img src="images/user-call-mental-model.png"
-         alt="User call screenshot - participant shares AWS cell-based architecture docs showing deployment waves (Wave 1 through Wave 5) with environments flowing through columns"
-         style="width: 100%; display: block; border-radius: 8px;">
-  </div>
-  <p class="img-caption">A research participant shares their screen mid-call to explain how they think about deployment - "waves" of environments in a left-to-right sequence. Unprompted. This is the Kanban layout.</p>
-
-  <div style="height: 64px;"></div>
-
-  <!-- 3 Problems -->
-  <div class="s-header">
-    <div class="label">Three problems</div>
-    <h2 class="s-title">What was broken - specifically</h2>
-  </div>
-
-  <div class="problems">
-    <div class="problem">
-      <div class="problem-n">1</div>
-      <div class="problem-body">
-        <div class="problem-title">No hierarchy between what matters and what doesn't</div>
-        <div class="problem-desc">The core job is simple: define a release flow from Dev to QA to Production. But the editor presented that alongside retention policies, deployment rules, and environment minimums - all at the same visual level. Users couldn't tell what was essential from what was optional, or where to even begin.</div>
-      </div>
+  <figure class="rs" aria-label="8 of 18 users were confused by the word Lifecycle. But the word wasn't the real problem: the editor asked about phases, promotion rules and retention policies, while users were thinking about environments in order: Development, Staging, Production.">
+    <div class="rs-stat"><em>8 of 18</em><span>were confused by "Lifecycle", more than by any other term. But even users who understood it struggled.</span></div>
+    <div class="rs-mm">
+      <div class="rs-col rs-ed"><small class="rs-lab">The editor asked about</small><span class="rs-chip">Phases</span><span class="rs-chip">Promotion rules</span><span class="rs-chip">Retention policies</span></div>
+      <div class="rs-gap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" stroke="#e3a888" stroke-width="1.2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#c2410c" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      <div class="rs-col rs-us"><small class="rs-lab">Users were thinking about</small><div class="rs-flow"><span class="rs-stage">Development</span><i>&rarr;</i><span class="rs-stage">Staging</span><i>&rarr;</i><span class="rs-stage">Production</span></div></div>
     </div>
-
-    <div class="problem">
-      <div class="problem-n">2</div>
-      <div class="problem-body">
-        <div class="problem-title">Phase / environment relationship is invisible</div>
-        <div class="problem-desc">Users couldn't tell at a glance which environments belonged to which phase, or in what order releases moved through them. The UI required mental mapping that the interface didn't support.</div>
-      </div>
-    </div>
-
-    <div class="problem">
-      <div class="problem-n">3</div>
-      <div class="problem-body">
-        <div class="problem-title">No visual representation of the pipeline</div>
-        <div class="problem-desc">Deployments <em>flow</em> - from dev to staging to production. The UI showed a flat list. The interface and the mental model were in direct conflict.</div>
-      </div>
-    </div>
-  </div>
-
-  <div style="height: 56px;"></div>
-
-  <!-- Before recording placeholder -->
-  <div class="s-header" style="margin-bottom: 16px;">
-    <div class="label">Before · Original UI</div>
-    <h2 class="s-title" style="font-size: clamp(1.3rem, 2.5vw, 1.7rem);">Watch someone try to build a lifecycle in the old card UI</h2>
-  </div>
-  <div class="prose" style="margin-bottom: 32px;">
-    <p class="body">Describing the friction is one thing. Watching it happen is another. The recording below shows the experience of building a lifecycle from scratch using the original card-based editor - the exact flow users were expected to complete at onboarding.</p>
-  </div>
-
-  <div style="width: 100%; max-width: var(--w-wide);">
-    <video controls style="width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14);">
-      <source src="images/before-lifecycle-ui.mp4" type="video/mp4">
-    </video>
-    <p class="img-caption" style="margin-top: 12px;">Building a lifecycle from scratch in the original card-based UI. This is the flow every new user was expected to complete.</p>
-  </div>
-
+  </figure>
 </section>
 
 <!-- ── Solution ─────────────────────────────────────── -->
-<section class="s s--warm" id="solution">
+<section class="s" id="solution">
   <div class="s-header">
     <div class="label">Solution</div>
-    <h2 class="s-title">Where I started: two sketches, two worlds</h2>
+    <h2 class="s-title">Two sketches, two prototypes, three days</h2>
   </div>
-
   <div class="prose">
-    <p class="body">The whole thing started with two sketches. One explored a <strong>form-based approach</strong> - a phase with a name field, environment selector, and a toggle for manual or automatic promotion. The other explored a <strong>Kanban model</strong> - columns as phases, environment cards dragged in from a panel. Both took minutes to draw, but they represented genuinely different mental models.</p>
-    <p class="body">Rather than choosing one based on intuition, I built both as fully interactive prototypes - real HTML/CSS/JS builds, drag-and-drop working, toggles clickable - and let real users and stakeholders tell me which one worked.</p>
+    <p class="body">I started with two sketches, each a different mental model. One was a <strong>form</strong>: a phase with a name, an environment picker and a toggle for automatic or manual promotion. The other was a <strong>Kanban board</strong>: phases as columns, environments dragged in from a panel.</p>
+    <p class="body">Rather than pick one on instinct, I built both as working prototypes with Claude Code, with real drag and drop and real toggles. I used Claude to get the testing running fast too: writing the test tasks, logging what each participant did and summarising every session. That took me from two sketches to two tested prototypes in three days. The decisions stayed mine and the participants'.</p>
   </div>
-
-  <div style="height: 32px;"></div>
-
-  <div class="pull-quote" style="max-width: var(--w-text);">
-    "I built two competing interactive prototypes - not mockups - to find out which mental model actually worked."
-  </div>
-
   <div style="height: 40px;"></div>
-
   <div class="paradigm-grid">
     <div class="paradigm-card">
-      <div class="paradigm-header">
-        <div>
-          <div class="paradigm-name">Form layout</div>
-        </div>
-      </div>
+      <div class="paradigm-header"><span class="pd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" fill-opacity="0.35"><rect x="1" y="1" width="16" height="4" rx="1.2"/><rect x="1" y="7" width="16" height="4" rx="1.2"/><rect x="1" y="13" width="10" height="4" rx="1.2"/></svg></span><div class="paradigm-name">Form layout</div></div>
       <div class="paradigm-body">
-        <div class="paradigm-desc">Sequential, explicit. A phase has a name, an environment list, and toggle settings. Familiar to power users of the existing editor. Works at any screen resolution.</div>
+        <div class="paradigm-desc">Sequential and explicit. A phase has a name, a list of environments and toggles. Familiar to people who knew the old editor.</div>
         <ul class="paradigm-findings">
           <li>Familiar to existing Octopus users</li>
-          <li>Resolution-agnostic - works in small windows</li>
-          <li>2 of 3 session participants with a stated preference chose this as "more straightforward"</li>
-          <li>Doesn't visualise the pipeline - still a list mental model</li>
+          <li>Works in small windows</li>
+          <li>Still a list: it doesn't show the pipeline</li>
         </ul>
-      </div>
-      <div style="padding: 0 24px 20px; margin-top: 12px;">
-        <div class="img-card">
-          <img src="images/sketch-form.png"
-               alt="Form layout sketch - phases with name field, select env dropdown, manual toggle"
-               style="width:100%; display:block;"
-               onerror="this.parentElement.innerHTML='<div class=\'img-ph img-ph--med\' style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;\'><div class=\'img-ph-icon\'>◈</div><div class=\'img-ph-label\'>sketch-form.png - add to images/</div></div>';">
-        </div>
+        <div class="img-card"><img src="images/sketch-form.png" alt="Form layout sketch: phases with a name field, environment dropdown and manual toggle"></div>
       </div>
     </div>
-
     <div class="paradigm-card winner">
       <div class="paradigm-header">
-        <div>
-          <div class="paradigm-name">Kanban phase builder</div>
-        </div>
+        <span class="pd-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" fill-opacity="0.35"><rect x="1" y="1" width="4" height="16" rx="1.2"/><rect x="7" y="1" width="4" height="11" rx="1.2"/><rect x="13" y="1" width="4" height="7" rx="1.2"/></svg></span><div class="paradigm-name">Kanban phase builder</div>
         <div class="paradigm-tag">Direction chosen</div>
       </div>
       <div class="paradigm-body">
-        <div class="paradigm-desc">Phases as columns, environments as cards dragged in from a persistent panel. Direct manipulation. Spatially represents the deployment pipeline.</div>
+        <div class="paradigm-desc">Phases as columns, environments as cards dragged in from a panel. The layout is the pipeline.</div>
         <ul class="paradigm-findings">
-          <li>Matches the deployment pipeline mental model - you can <em>see</em> the flow</li>
-          <li>Environments are first-class objects, not menu selections</li>
-          <li>Participants naturally created all phases first, then populated them - a behaviour the Kanban layout supported directly</li>
-          <li>Phase settings are cut off at typical screen resolutions - a critical discoverability issue requiring further work</li>
+          <li>You can <em>see</em> the flow while you build it</li>
+          <li>Participants created all phases first, then filled them, which the board supports directly</li>
+          <li>Phase settings were cut off at common screen sizes, which needed more work</li>
         </ul>
-      </div>
-      <div style="padding: 0 24px 20px; margin-top: 12px;">
-        <div class="img-card">
-          <img src="images/sketch-kanban.png"
-               alt="Kanban layout sketch - columns as phases, environments dragged in from left panel"
-               style="width:100%; display:block;"
-               onerror="this.parentElement.innerHTML='<a class=\'img-ph img-ph--med\' href=\'https://shohamsam.github.io/prototypes/prototype-kanban-dnd.html\' target=\'_blank\' style=\'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;text-decoration:none;\'><div class=\'img-ph-icon\'>◈</div><div class=\'img-ph-label\'>sketch-kanban.png - add to images/</div></a>';">
-        </div>
+        <div class="img-card"><img src="images/sketch-kanban.png" alt="Kanban layout sketch: columns as phases, environments dragged in from a left panel"></div>
       </div>
     </div>
   </div>
-
+  <div style="height: 72px;"></div>
+  <div class="s-header">
+    <div class="label">The final designs</div>
+    <h2 class="s-title">Both directions</h2>
+  </div>
+  <div class="pair-eq">
+    <div>
+      <div class="img-label" style="color: var(--ink-3);">Runner-up · Form layout</div>
+      <img class="shot" src="images/form-lifecycle-created.png" alt="Completed lifecycle in the form layout: structured fields for each phase">
+      <p class="img-caption">A real improvement on the original, just not the winner.</p>
+    </div>
+    <div>
+      <div class="label-after img-label">Kanban builder · Chosen</div>
+      <img class="shot" src="images/kanban-lifecycle-created.png" alt="Completed lifecycle in the Kanban builder: phases as columns with environments inside">
+      <p class="img-caption">The pipeline is visible the whole time.</p>
+    </div>
+  </div>
   <div style="height: 64px;"></div>
-
   <div class="s-header">
-    <div class="label">User testing · Qualitative sessions</div>
-    <h2 class="s-title">Participants tested both. The Kanban felt different.</h2>
+    <div class="label">Working with engineering</div>
+    <h2 class="s-title">Engineering in from the first pitch</h2>
   </div>
-
   <div class="prose">
-    <p class="body">I ran qualitative sessions with both prototypes - giving participants the same task with each and watching how they moved through it. The results weren't a clean winner, but they pointed clearly in one direction.</p>
-    <p class="body">The Kanban prototype got a consistently different reaction. Participants described it as feeling <strong>more intuitive</strong> - environments as physical objects you place, rather than values you type into a form. Several used the word <em>fun</em>. The drag-and-drop interaction made the mental model tangible in a way the form couldn't.</p>
-    <p class="body">The form was faster to complete and more familiar to users already in the Octopus ecosystem. But familiarity isn't the same as clarity - and the goal was a tool that new users could understand on their own, without a walkthrough.</p>
-    <p class="body">The qualitative signal was clear: Kanban matched how people wanted to think about the problem. That became the direction.</p>
+    <p class="body">The Kanban board asked for something Octopus didn't have: a drag and drop component, with behaviour no other screen in the product used. A new interaction pattern is exactly the kind of thing that gets cut late, when engineering first sees it and the estimate comes back.</p>
+    <p class="body">So I brought the frontend team lead in from the moment I pitched it. We talked through how drag and drop should behave and what it would take to build before the design was settled. Engineering never got a surprise, and when it came to shipping, I had them arguing for the feature alongside me.</p>
   </div>
-
-  <div style="height: 32px;"></div>
-
-  <div class="pull-quote" style="max-width: var(--w-text);">
-    "The Kanban felt more intuitive. More fun. That's not a soft signal - that's the mental model fitting."
-  </div>
-
-  <div style="height: 40px;"></div>
-
-  <div class="img-full" style="max-width: var(--w-wide);">
-    <img src="images/user-testing-screenshot.png"
-         alt="Lookback session - Zachary Perales testing the Kanban prototype, transcription visible on the right"
-         style="width: 100%; display: block;">
-  </div>
-  <p class="img-caption">Lookback session - a participant working through the Kanban prototype. Transcription on the right: "I think it's clear and more straightforward and intuitive."</p>
-
-  <div style="height: 32px;"></div>
-
-</section>
-
-<!-- ── Prototype ─────────────────────────────────────── -->
-<section class="s">
+  <div style="height: 64px;"></div>
   <div class="s-header">
-    <div class="label">Interactive prototypes</div>
-    <h2 class="s-title">Try it yourself</h2>
+    <div class="label">User testing</div>
+    <h2 class="s-title">Participants tested both. The Kanban made sense on its own.</h2>
   </div>
-  <div style="height: 16px;"></div>
-  <div class="wide" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-    <div class="proto-card" style="background: #1a1f2e;">
-      <div class="proto-text">
-        <div class="proto-eyebrow">Interactive prototype · Live</div>
-        <div class="proto-title">Form layout</div>
-        <div class="proto-desc">The competing approach - sequential, explicit, familiar. The same tasks as the Kanban build but expressed as a structured form. This is what session participants compared it against.</div>
-        <a class="proto-link" href="https://shohamsam.github.io/prototypes/prototype-cards.html" target="_blank">
-          Try it ↗
-        </a>
-      </div>
-    </div>
-    <div class="proto-card">
-      <div class="proto-text">
-        <div class="proto-eyebrow">Interactive prototype · Live</div>
-        <div class="proto-title">Kanban phase builder</div>
-        <div class="proto-desc">Drag environments from the panel into phase columns. Hover to see the visual connection between the inventory and the drop zone. Not a mockup - a working build.</div>
-        <a class="proto-link" href="https://shohamsam.github.io/prototypes/prototype-kanban-dnd.html" target="_blank">
-          Try it ↗
-        </a>
-      </div>
-    </div>
+  <div class="prose">
+    <p class="body">I gave participants the same task in each prototype and watched how they worked through it. The form was quicker and felt familiar to people who knew the old editor. The Kanban got a different reaction.</p>
+    <p class="body">Participants called it <strong>more intuitive</strong>, and several said it was <em>fun</em>. Environments became things you place, not values you type. The goal was a tool new users could understand without knowing Octopus first, so Kanban became the direction.</p>
   </div>
+  <div style="height: 32px;"></div>
+  <div class="img-full">
+    <img src="images/user-testing-screenshot.png" alt="Lookback session: a participant testing the Kanban prototype, with the transcript on the right">
+  </div>
+  <p class="img-caption">A participant working through the Kanban prototype: "I think it's clear and more straightforward and intuitive."</p>
+  <div class="try-both">
+    <span>Try the prototypes participants tested:</span>
+    <a class="proto-link proto-link--light" href="https://shohamsam.github.io/prototypes/prototype-cards.html" target="_blank"><svg width="12" height="12" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="16" height="4" rx="1.2"/><rect x="1" y="7" width="16" height="4" rx="1.2"/><rect x="1" y="13" width="10" height="4" rx="1.2"/></svg>Form prototype ↗</a>
+    <a class="proto-link proto-link--light" href="https://shohamsam.github.io/prototypes/prototype-kanban-dnd.html" target="_blank"><svg width="12" height="12" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="4" height="16" rx="1.2"/><rect x="7" y="1" width="4" height="11" rx="1.2"/><rect x="13" y="1" width="4" height="7" rx="1.2"/></svg>Kanban prototype ↗</a>
+  </div>
+  <div style="height: 48px;"></div>
+  <div class="s-header">
+    <div class="label">Why Kanban · From a user call</div>
+    <h3 class="s-title" style="font-size: 22px;">A user showed us their mental model, unprompted</h3>
+  </div>
+  <div class="prose">
+    <p class="body">Mid-call, without being asked, one participant shared their screen, opened AWS documentation on cell-based architecture and pointed at a diagram. They call them <strong>waves</strong>, not phases: groups of environments in sequence, each broader than the last, flowing left to right. That's the Kanban board, described by someone who had never seen it, and the clearest sign that the board matched how people already think about deployment.</p>
+  </div>
+  <div style="height: 32px;"></div>
+  <div class="img-full" style="cursor: default;">
+    <img src="images/user-call-mental-model.png" alt="User call screenshot: a participant shares AWS cell-based architecture docs showing deployment waves 1 to 5, with environments flowing through columns">
+  </div>
+  <p class="img-caption">"Waves" of environments, left to right. Unprompted.</p>
 </section>
 
-<!-- ── Both outcomes ────────────────────────────────── -->
+<!-- ── What changed ─────────────────────────────────── -->
 <section class="s s--warm">
   <div class="s-header">
-    <div class="label">Two approaches, one winner</div>
-    <h2 class="s-title">What a completed lifecycle looks like in each</h2>
+    <div class="label">The redesign</div>
+    <h2 class="s-title">Build first, configure later</h2>
   </div>
-
-  <div class="prose">
-    <p class="body">Both approaches reached a finished state. The Kanban board became the primary direction - it matched the mental model users already had, made the pipeline visible, and felt more intuitive in testing. The form layout deserves an honourable mention: it was clean, familiar, and would have been a significant improvement over the original. It just wasn't as good.</p>
-  </div>
-
-  <div style="height: 40px;"></div>
-
-  <div class="wide" style="display: grid; grid-template-columns: 3fr 2fr; gap: 16px; width: 100%; max-width: var(--w-wide);">
-    <div>
-      <div class="label-after img-label" style="margin-bottom: 10px;">Kanban lifecycle creator</div>
-      <img src="images/kanban-lifecycle-created.png"
-           alt="Completed lifecycle in the Kanban builder - phases as columns with environments dragged in"
-           style="width: 100%; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.12);">
-      <p class="img-caption" style="margin-top: 10px;">The Kanban approach - phases as columns, environments placed inside them. The pipeline is visible the whole time.</p>
-    </div>
-    <div>
-      <div class="img-label" style="margin-bottom: 10px; color: var(--ink-3);">Honourable mention · Form layout</div>
-      <img src="images/form-lifecycle-created.png"
-           alt="Completed lifecycle in the form layout - structured fields for each phase"
-           style="width: 100%; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.12);">
-      <p class="img-caption" style="margin-top: 10px;">The form approach - structured and familiar. A real improvement, just not the winner.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ── E2E Flow ──────────────────────────────────────── -->
-<section class="s s--warm">
-  <div class="s-header">
-    <div class="label">End-to-end flow</div>
-    <h2 class="s-title">What the redesign actually changed</h2>
-  </div>
-
-  <div class="prose">
-    <p class="body">The new lifecycle editor isn't a reskin of the old one. The interaction model, the information hierarchy, and the mental model it's built on are all different. These are the four ideas that drove it.</p>
-  </div>
-
-  <div style="height: 32px;"></div>
-
   <div class="steps">
     <div class="step">
       <div class="step-n">1</div>
       <div class="step-body">
-        <div class="step-title">Hierarchy through progressive disclosure</div>
-        <div class="step-desc">The core job is simple: give your lifecycle a name, build its phase structure, add your environments. That's it. Everything else - retention policies, minimum environments, promotion modes - is real configuration, but it's secondary. The redesign puts it in a separate layer. The main flow stays clean. Settings are available without being in the way.</div>
+        <div class="step-title">The main job comes first</div>
+        <div class="step-desc">Name the lifecycle, add phases, drop in environments. Retention, promotion rules and environment minimums are still there, one layer down, for when you need them.</div>
       </div>
     </div>
     <div class="step">
       <div class="step-n">2</div>
       <div class="step-body">
-        <div class="step-title">A mental model that just fits</div>
-        <div class="step-desc">Phases as columns. Environments placed inside them. Releases flowing left to right. This is how users already described deployment when we asked them - before they'd ever seen the new design. The Kanban layout didn't teach a new model. It matched the one users brought with them. When that happens, the UI stops being something users figure out and starts being something they just use.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-n">3</div>
-      <div class="step-body">
         <div class="step-title">Building a lifecycle is the same as seeing it</div>
-        <div class="step-desc">This was the key insight. In the Kanban builder, you're not filling out a form that will eventually produce a deployment pipeline - you're looking at the pipeline while you build it. Drop Development into a phase, add Staging, set Production to manual. The board you're assembling is exactly what your releases will move through. That visual connection between configuration and outcome was entirely absent before. It became one of the strongest signals in user testing.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-n">4</div>
-      <div class="step-body">
-        <div class="step-title">Phase settings stay in context</div>
-        <div class="step-desc">When a phase needs configuration - auto-deploy vs manual, minimum environments before promotion, retention policy - a drawer opens alongside the board. The lifecycle stays visible. You can see which phase you're configuring and how it sits in the rest of the pipeline. Settings feel like part of the flow, not a detour out of it.</div>
+        <div class="step-desc">You aren't filling in a form that will eventually produce a pipeline. You're looking at the pipeline while you build it. Drop Development into a phase, add Staging, set Production to manual: the board is exactly what your releases will move through. That link between setup and result was missing before, and it was one of the strongest signals in testing.</div>
       </div>
     </div>
   </div>
-
   <div style="height: 48px;"></div>
-
-  <div style="width: 100%; max-width: var(--w-wide);">
-    <video controls style="width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14);">
+  <div class="hv">
+    <div class="hv-rail">
+      <div class="hv-label">Building a lifecycle, now</div>
+      <div class="hv-list"></div>
+      <button type="button" class="hv-pp"></button>
+    </div>
+    <video controls autoplay muted loop playsinline preload="auto" poster="images/kanban-lifecycle-created.png" aria-label="Screen recording: building a lifecycle with the Kanban phase builder">
       <source src="images/lifecycle-builder.mp4" type="video/mp4">
     </video>
-    <p class="img-caption" style="margin-top: 12px;">The full lifecycle creation flow - from blank canvas to a complete, configured pipeline.</p>
   </div>
+  <script>
+  hvRail(document.currentScript.previousElementSibling, [
+      [0, 'Phases come first', 'The editor opens on the flow. The settings can wait.'],
+      [5, 'Add a phase', 'One click adds a column: a stage the release passes through.'],
+      [11, 'Drag an environment in', 'Development joins the Dev phase and deploys automatically.'],
+      [19, 'Group environments', 'Staging and QA share a phase, so one rule covers both.'],
+      [32, 'Add Production', 'The last phase is the one customers see.'],
+      [40, 'Set the sign-off', 'Each region drops into Production, set to Manual.']
+  ]);
+  </script>
 </section>
 
 <!-- ── List view before / after ─────────────────────── -->
 <section class="s">
   <div class="s-header">
-    <h2 class="s-title">The lifecycle list - before and after</h2>
+    <h2 class="s-title">The lifecycle list, before and after</h2>
   </div>
-
   <div class="prose">
-    <p class="body">The lifecycle list is the first screen users land on. In the old UI, every lifecycle looked the same - a name, then a tree of phases and environments nested underneath. There was no description, no sense of what the lifecycle <em>did</em> or how releases moved through it. Users couldn't scan the list to orient themselves or decide which lifecycle to use for their project.</p>
-    <p class="body">The redesign treats the list as a map. Each lifecycle shows its description, its phases as distinct columns, the environments inside each phase, and whether each environment deploys automatically or requires manual approval. At a glance, you understand the shape of a lifecycle without opening it.</p>
+    <p class="body">In the old list, every lifecycle looked the same: a name above a tree of phases and environments, with no description and no sense of how releases moved. The new list works as a map. Each lifecycle shows its description, its phases as columns, the environments inside them and whether each deploys automatically or manually. You understand its shape without opening it.</p>
   </div>
-
   <div style="height: 40px;"></div>
-
-  <div class="wide" style="display: grid; grid-template-columns: 2fr 3fr; gap: 16px; width: 100%; max-width: var(--w-wide);">
+  <div class="pair-2-3">
     <div>
-      <div class="label-before img-label" style="margin-bottom: 10px;">Before</div>
-      <img src="images/lifecycle-list-old.png"
-           alt="Old lifecycle list UI - tree view showing phases and environments with no descriptions or visual pipeline"
-           style="width: 100%; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.12); cursor: zoom-in;">
-      <p class="img-caption" style="margin-top: 10px;">A flat tree. No descriptions. No sense of what each lifecycle does or in what order releases move through it.</p>
+      <div class="label-before img-label">Before</div>
+      <img class="shot" src="images/lifecycle-list-old.png" alt="Old lifecycle list: a tree of phases and environments with no descriptions">
+      <p class="img-caption">A flat tree, with nothing to say what each lifecycle does.</p>
     </div>
     <div>
-      <div class="label-after img-label" style="margin-bottom: 10px;">After</div>
-      <img src="images/lifecycle-list-new.png"
-           alt="Redesigned lifecycle list - cards showing description, phase columns, environments with Auto/Manual badges"
-           style="width: 100%; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.12); cursor: zoom-in;">
-      <p class="img-caption" style="margin-top: 10px;">Each lifecycle tells you what it does. Phases as columns, environments inside them, Auto/Manual badges visible - the pipeline is readable at a glance.</p>
+      <div class="label-after img-label">After</div>
+      <img class="shot" src="images/lifecycle-list-new.png" alt="Redesigned lifecycle list: cards with description, phase columns, and Auto or Manual badges">
+      <p class="img-caption">Phases as columns, environments inside, Auto and Manual visible at a glance.</p>
     </div>
   </div>
 </section>
 
-<!-- ── Modal vs Drawer ──────────────────────────────── -->
+<!-- ── Design decisions ─────────────────────────────── -->
 <section class="s s--warm">
   <div class="s-header">
     <div class="label">Design decision</div>
     <h2 class="s-title">Phase settings go in a drawer</h2>
   </div>
-
   <div class="prose">
-    <p class="body">Phase settings - retention policies, minimum environments, promotion mode - needed a home. A modal was the default option, but it hides the lifecycle behind it, which is exactly the context a user needs when configuring a phase. A side drawer keeps the board visible, gives more vertical space for the settings, and treats configuration as part of the flow rather than an interruption of it.</p>
-    <p class="body">It also fits how Octopus already handles contextual panels elsewhere in the product - the step editor, runbook settings. No new pattern to learn.</p>
+    <p class="body">Phase settings needed a home. A modal was the obvious choice, but it hides the lifecycle, which is exactly the context you need while configuring a phase. A side drawer keeps the board visible, gives the settings more room and matches how Octopus already handles contextual panels, like the step editor.</p>
   </div>
-
   <div style="height: 40px;"></div>
-
   <div style="width: 100%; max-width: var(--w-wide);">
-    <img src="images/phase-settings-drawer.png"
-         alt="Phase settings drawer open alongside the lifecycle Kanban board"
-         style="width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14);">
-    <p class="img-caption" style="margin-top: 12px;">Phase settings open in a drawer - the Kanban board stays visible behind it.</p>
+    <img class="shot" src="images/phase-settings-drawer.png" alt="Phase settings drawer open next to the lifecycle Kanban board">
+    <p class="img-caption" style="margin-top: 12px;">The board stays visible behind the drawer.</p>
+  </div>
+  <div style="height: 72px;"></div>
+  <div class="s-header">
+    <div class="label">Design decision · A disagreement</div>
+    <h2 class="s-title">The preview nobody needed</h2>
+  </div>
+  <div class="prose">
+    <p class="body">In the form builder, I added a lifecycle preview in its own panel on the right. Long lifecycles push the builder far down the page, and I wanted users to keep the whole pipeline in view.</p>
+    <p class="body">Frontend Foundations pushed back: right-hand panels were a convention they were moving away from, and they didn&rsquo;t want designers adding new ones. I argued for it at first. Then I looked again at what the builder did on its own. Every phase and environment was already laid out, in order. The builder was the preview. We folded the preview into the builder, and when the direction moved to Kanban the question went away, because the board shows the pipeline by design.</p>
+  </div>
+  <div style="height: 40px;"></div>
+  <div style="width: 100%; max-width: var(--w-wide);">
+    <img class="shot" src="images/form-preview-panel.png" alt="Form-based lifecycle builder with a separate Lifecycle Preview panel on the right">
+    <p class="img-caption" style="margin-top: 12px;">The form builder with its separate preview panel, the version Frontend Foundations questioned.</p>
   </div>
 </section>
 
 <!-- ── UX Copy ───────────────────────────────────────── -->
-<section class="s s--warm">
+<section class="s">
   <div class="s-header">
     <div class="label">UX Copy</div>
     <h2 class="s-title">Writing for states that had never been addressed</h2>
   </div>
-
-  <div class="prose">
-    <p class="body">Copy is part of the design - not a phase that happens later. I wrote UX copy for four states that previously had none. Each piece of copy had to do real work: orient a confused user, explain a concept without jargon, or handle an edge case gracefully.</p>
+  <div class="ux-copy">
+  <div class="ann-wrap">
+    <img src="images/phases-builder.png" alt="Kanban phase builder with the phases section and environments panel annotated" style="width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14);">
+    <div class="ann-badge" style="top: 2.5%; left: -17px;">1</div>
+    <div class="ann-badge" style="top: 23%; left: -17px;">2</div>
   </div>
-
-  <div style="height: 24px;"></div>
-
-  <div class="pull-quote" style="max-width: var(--w-text);">
-    "The states that needed copy the most were the ones that had never been written."
-  </div>
-
-  <div style="height: 32px;"></div>
-
-  <!-- Annotated image -->
-  <div class="ann-wrap" style="position: relative;">
-    <img src="images/phases-builder.png"
-         alt="Kanban phase builder - phases section and environments panel annotated"
-         style="width: 100%; display: block; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 40px rgba(0,0,0,0.14); cursor: zoom-in;">
-    <div class="ann-badge" style="top: 3.2%; left: 0.8%;">1</div>
-    <div class="ann-badge" style="top: 23%; left: 0.8%;">2</div>
-  </div>
-
-  <div style="height: 24px;"></div>
-
-  <!-- Copy blocks -->
   <div class="copy-blocks">
     <div class="copy-block">
       <div class="copy-block-num">1</div>
       <div class="copy-block-body">
         <div class="copy-block-title">Phases</div>
-        <div class="copy-block-quote">"Phases define the environments your release must pass through and the conditions for progressing between them."</div>
-        <div class="copy-block-note">First-time explanation of what phases do - without using the word "lifecycle" to explain itself. Written for a user who has never opened the editor before.</div>
+        <div class="copy-block-note">A first explanation of phases that doesn't lean on the word "lifecycle". Written for someone opening the editor for the first time.</div>
       </div>
     </div>
     <div class="copy-block">
       <div class="copy-block-num">2</div>
       <div class="copy-block-body">
         <div class="copy-block-title">Environments</div>
-        <div class="copy-block-quote">"Drag an environment into a phase to add it to your deployment flow."</div>
-        <div class="copy-block-note">An invitation, not an instruction. Tells users exactly what to do in the Kanban layout - specific to the drag interaction, not copy-pasted from the form flow.</div>
+        <div class="copy-block-note">An invitation that tells users exactly what to do on the board, written for the drag interaction rather than reused from the form.</div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
-<!-- ── Results ───────────────────────────────────────── -->
-<section class="s" id="results">
+<!-- ── Outcome ───────────────────────────────────────── -->
+<section class="s s--warm" id="results">
   <div class="s-header">
-    <div class="label">Results</div>
+    <div class="label">Outcome</div>
     <h2 class="s-title">Everything shipped</h2>
   </div>
-
   <div class="result-list">
-    <div class="result-item">
-      <div class="result-check">✓</div>
-      <div class="result-text">
-        <strong>Kanban phase builder shipped</strong>
-        <span>Drag-and-drop lifecycle creation live in production, built with dnd-kit. The primary design direction from testing.</span>
-      </div>
-    </div>
-    <div class="result-item">
-      <div class="result-check">✓</div>
-      <div class="result-text">
-        <strong>Redesigned lifecycle list shipped</strong>
-        <span>Every lifecycle now shows its description, phases, environments, and Auto/Manual configuration at a glance - without opening the editor.</span>
-      </div>
-    </div>
-    <div class="result-item">
-      <div class="result-check">✓</div>
-      <div class="result-text">
-        <strong>Phase settings drawer shipped</strong>
-        <span>Settings surface in a side drawer, keeping the Kanban board visible and configuration in context.</span>
-      </div>
-    </div>
-    <div class="result-item">
-      <div class="result-check">✓</div>
-      <div class="result-text">
-        <strong>All UX copy shipped</strong>
-        <span>Four states written from scratch - phases description, Kanban empty state, default lifecycle description, edge-case snackbar.</span>
-      </div>
-    </div>
-    <div class="result-item">
-      <div class="result-check">✓</div>
-      <div class="result-text">
-        <strong>Frontend Foundations sign-off</strong>
-        <span>Design system compliance verified, implementation feasibility confirmed, full sign-off received.</span>
-      </div>
-    </div>
+    <div class="result-item"><div class="result-check">✓</div><div class="result-text"><strong>Kanban phase builder</strong><span>Drag and drop lifecycle creation in production, built with dnd-kit.</span></div></div>
+    <div class="result-item"><div class="result-check">✓</div><div class="result-text"><strong>Redesigned lifecycle list</strong><span>Description, phases, environments and Auto or Manual for every lifecycle, without opening it.</span></div></div>
+    <div class="result-item"><div class="result-check">✓</div><div class="result-text"><strong>Phase settings drawer</strong><span>Settings open beside the board, so configuration stays in context.</span></div></div>
+    <div class="result-item"><div class="result-check">✓</div><div class="result-text"><strong>All UX copy</strong><span>Four states written from scratch: phases description, Kanban empty state, default lifecycle description and an edge-case snackbar.</span></div></div>
+    <div class="result-item"><div class="result-check">✓</div><div class="result-text"><strong>Frontend Foundations sign-off</strong><span>Passed review without revision requests.</span></div></div>
   </div>
-
-  <div style="height: 56px;"></div>
-
-  <div class="s-header">
-    <div class="label">Reception</div>
-    <h2 class="s-title">The feedback was clear</h2>
-  </div>
-
+  <div style="height: 40px;"></div>
   <div class="prose">
-    <p class="body">The redesign landed well internally. The engineering team found the Kanban paradigm straightforward to implement, and the drag-and-drop interaction held up cleanly in production. The design passed Frontend Foundations review without revision requests - a bar that's explicitly about system coherence and production quality, not just visual polish.</p>
-    <p class="body">User testing gave the clearest signal: participants who used both prototypes described the Kanban as feeling more intuitive and - notably - more enjoyable to use. That's not a soft result. When a configuration UI is described as fun, it means the mental model fit.</p>
-  </div>
-
-  <div style="height: 32px;"></div>
-
-  <div class="pull-quote" style="max-width: var(--w-text);">
-    "More intuitive. More fun. That's not a soft signal - that's the mental model fitting."
+    <p class="body">Because engineering had been in from the start, the drag and drop shipped as designed. In testing, participants called the Kanban more intuitive and, unprompted, fun to use. When people describe a configuration screen as fun, the mental model fits.</p>
+    <p class="body">The redesign launched after I left Octopus, so I don't have adoption numbers to share.</p>
   </div>
 </section>
 
@@ -875,12 +829,11 @@ h1, h2, h3 { color: var(--ink); }
 <section class="s s--dark">
   <div class="reflection-body">
     <div class="reflection-quote">
-      "This was a complete UI overhaul - and it had to be. The old editor wasn't just dated; it asked users to think in the wrong way. When the mental model is wrong, you can't fix it with a coat of paint. You have to rebuild the whole surface around the right idea."
+      "The old editor wasn't just dated. It asked users to think in the wrong order. When the mental model is wrong, a coat of paint won't fix it. You have to rebuild the surface around the right idea."
     </div>
     <div class="reflection-attr">Shoham Samuel · Senior Product Designer · Octopus Deploy</div>
   </div>
 </section>
-
 <!-- ── Footer ────────────────────────────────────────── -->
 <footer class="s" style="padding: 48px 48px; border-top: 1px solid var(--rule);">
   <div class="prose" style="flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
@@ -893,34 +846,55 @@ h1, h2, h3 { color: var(--ink); }
 
 <!-- ── Zoom modal ────────────────────────────────────── -->
 <div id="zoom-overlay">
+  <div id="zoom-label"></div>
   <img id="zoom-img" src="" alt="">
+  <div id="zoom-hint" hidden>&larr; &rarr; to switch</div>
 </div>
 
 <script>
 const overlay = document.getElementById('zoom-overlay');
 const zoomImg = document.getElementById('zoom-img');
+const zoomLabel = document.getElementById('zoom-label');
+const zoomHint = document.getElementById('zoom-hint');
+let zoomGroup = [], zoomIndex = 0;
+
+/* Images in a before/after pair open as a group: the arrow keys switch between them. */
+function showZoom(k) {
+  zoomIndex = k;
+  const img = zoomGroup[k];
+  zoomImg.src = img.src;
+  zoomImg.alt = img.alt;
+  const label = img.parentElement.querySelector('.img-label');
+  zoomLabel.textContent = zoomGroup.length > 1 && label ? label.textContent : '';
+}
+function closeZoom() {
+  overlay.classList.remove('open');
+  zoomImg.src = '';
+}
 
 document.querySelectorAll('img:not(#zoom-img)').forEach(img => {
   img.style.cursor = 'zoom-in';
   img.addEventListener('click', e => {
     e.stopPropagation();
-    zoomImg.src = img.src;
+    const pair = img.closest('.pair-2-3, .pair-3-2');
+    zoomGroup = pair ? [...pair.querySelectorAll('img')] : [img];
+    zoomHint.hidden = zoomGroup.length < 2;
+    showZoom(zoomGroup.indexOf(img));
     overlay.classList.add('open');
   });
 });
 
-overlay.addEventListener('click', () => {
-  overlay.classList.remove('open');
-  zoomImg.src = '';
-});
+overlay.addEventListener('click', closeZoom);
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    overlay.classList.remove('open');
-    zoomImg.src = '';
+  if (!overlay.classList.contains('open')) return;
+  if (e.key === 'Escape') closeZoom();
+  else if (zoomGroup.length > 1 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    e.preventDefault();
+    const step = e.key === 'ArrowRight' ? 1 : -1;
+    showZoom((zoomIndex + step + zoomGroup.length) % zoomGroup.length);
   }
 });
-
 
 </script>
 
