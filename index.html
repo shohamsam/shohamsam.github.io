@@ -105,32 +105,13 @@ nav {
   font-size: clamp(16px, 2vw, 20px);
   color: var(--ink-2);
   line-height: 1.5;
-  max-width: 480px;
-  margin-bottom: 40px;
+  max-width: 560px;
 }
 
 .hero-role strong {
   color: var(--ink);
   font-weight: 600;
 }
-
-.hero-chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.chip {
-  font-size: 12px;
-  color: var(--ink-3);
-  border: 1px solid var(--rule);
-  padding: 5px 14px;
-  border-radius: 99px;
-  background: var(--bg-warm);
-  white-space: nowrap;
-}
-
 
 /* ── Works ──────────────────────────────────────────────── */
 .works {
@@ -235,6 +216,12 @@ nav {
   font-weight: 400;
 }
 
+.case-card__line {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
 .case-card__meta {
   font-size: 13px;
   color: var(--ink-3);
@@ -255,6 +242,19 @@ nav {
   opacity: 1;
   transform: translateX(0);
 }
+
+/* More work: smaller cards, three across */
+.more-grid {
+  width: 100%;
+  max-width: var(--w-wide);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.more-grid .case-card__body { padding: 18px 20px 22px; gap: 8px; }
+.more-grid .case-card__title { font-size: 20px; }
+.more-grid .case-card__line { font-size: 14px; }
+.works-header--more { margin-top: 48px; }
 
 /* Placeholder card */
 .card-placeholder {
@@ -422,7 +422,7 @@ footer {
   nav { padding: 0 20px; }
   .hero { padding: 80px 24px 64px; }
   .works { padding: 64px 24px; }
-  .card-grid { grid-template-columns: 1fr; }
+  .card-grid, .more-grid { grid-template-columns: 1fr; }
   .connect { padding: 64px 24px; }
   footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
 }
@@ -432,7 +432,7 @@ footer {
 
 <!-- Nav -->
 <nav>
-  <a class="nav-name" href="/">Works</a>
+  <a class="nav-name" href="/">Shoham Samuel</a>
   <ul class="nav-links">
     <li><a href="#works">Work</a></li>
     <li><a href="https://www.linkedin.com/in/shoham-samuel-product-designer/" target="_blank">LinkedIn</a></li>
@@ -445,25 +445,36 @@ footer {
   <p class="hero-greeting">Hello, I'm</p>
   <h1 class="hero-name">Shoham Samuel <span class="hero-avatar"><img src="images/shoham.png" alt="Shoham Samuel"></span></h1>
   <p class="hero-role">
-    <strong>Senior Product Designer</strong><br>
-    making complex workflows feel effortless.
+    <strong>Senior Product Designer</strong> for complex technical products.<br>
+    I design them, and lately I build them with AI agents.
   </p>
-  <div class="hero-chips">
-    <span class="chip">Product Design</span>
-    <span class="chip">UX Research</span>
-    <span class="chip">Design Systems</span>
-    <span class="chip">Prototyping</span>
-  </div>
 </section>
 
 <!-- Works -->
 <section class="works" id="works">
   <div class="works-header">
     <h2 class="works-title">Selected work</h2>
-    <span class="works-count">7 case studies</span>
+    <span class="works-count">4 case studies</span>
   </div>
 
   <div class="card-grid">
+
+    <!-- Case study 2: Codefresh Runtime Installation -->
+    <a class="case-card" href="runtime-case-study/">
+      <div class="case-card__img">
+        <video muted loop playsinline
+          poster="runtime-case-study/assets/success-stepper-v2.png">
+          <source src="runtime-case-study/assets/install-flow.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="case-card__body">
+        <span class="case-card__tag">UX &amp; Platform Design</span>
+        <h3 class="case-card__title">Codefresh Runtime Installation</h3>
+        <p class="case-card__line">A 7-step install flow across four tools, redesigned. Installations up 90%.</p>
+        <p class="case-card__meta">Codefresh by Octopus Deploy &middot; 2024–2025</p>
+        <span class="case-card__arrow">Read case study &rarr;</span>
+      </div>
+    </a>
 
     <!-- Case study: Onward -->
     <a class="case-card" href="onward-case-study/">
@@ -473,7 +484,22 @@ footer {
       <div class="case-card__body">
         <span class="case-card__tag">AI &amp; Product Design</span>
         <h3 class="case-card__title">Onward: Building an App with AI Agents</h3>
+        <p class="case-card__line">A job tracker I designed and made every call on, and directed six AI agents to build.</p>
         <p class="case-card__meta">Personal project &middot; 2026</p>
+        <span class="case-card__arrow">Read case study &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Case study 4: CVE Sidecar -->
+    <a class="case-card" href="cve-sidecar/">
+      <div class="case-card__img" style="background: #0170CD; display: flex; align-items: center; justify-content: center;">
+        <img src="cve-sidecar/images/card-thumbnail.png" alt="CVE Sidecar — Prisma Cloud security panel" style="width: 80%; height: 80%; object-fit: contain;">
+      </div>
+      <div class="case-card__body">
+        <span class="case-card__tag">Security UX</span>
+        <h3 class="case-card__title">CVE Sidecar</h3>
+        <p class="case-card__line">Product wanted two sidecars. I argued for one and tested both with users.</p>
+        <p class="case-card__meta">Palo Alto Networks · Prisma Cloud &middot; 2023</p>
         <span class="case-card__arrow">Read case study &rarr;</span>
       </div>
     </a>
@@ -489,26 +515,20 @@ footer {
       <div class="case-card__body">
         <span class="case-card__tag">UX &amp; Product Design</span>
         <h3 class="case-card__title">Lifecycle Editor Redesign</h3>
-        <p class="case-card__meta">Octopus Deploy &middot; 2024</p>
+        <p class="case-card__line">Step one was the hardest part. I redesigned it: build the flow first, settle the details later.</p>
+        <p class="case-card__meta">Octopus Deploy &middot; 2026</p>
         <span class="case-card__arrow">Read case study &rarr;</span>
       </div>
     </a>
 
-    <!-- Case study 2: Codefresh Runtime Installation -->
-    <a class="case-card" href="runtime-case-study/">
-      <div class="case-card__img">
-        <video muted loop playsinline
-          poster="runtime-case-study/assets/success-stepper-v2.png">
-          <source src="runtime-case-study/assets/install-flow.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="case-card__body">
-        <span class="case-card__tag">UX &amp; Platform Design</span>
-        <h3 class="case-card__title">Codefresh Runtime Installation</h3>
-        <p class="case-card__meta">Codefresh by Octopus Deploy &middot; 2024–2025</p>
-        <span class="case-card__arrow">Read case study &rarr;</span>
-      </div>
-    </a>
+  </div>
+
+  <div class="works-header works-header--more">
+    <h2 class="works-title">More work</h2>
+    <span class="works-count">3 earlier projects</span>
+  </div>
+
+  <div class="more-grid">
 
     <!-- Case study 3: Pricing & Self-Checkout -->
     <a class="case-card" href="pricing-pages/">
@@ -518,20 +538,8 @@ footer {
       <div class="case-card__body">
         <span class="case-card__tag">UI Design</span>
         <h3 class="case-card__title">Self-Service Checkout</h3>
+        <p class="case-card__line">Codefresh's first self-serve checkout. +40% growth in paying customers.</p>
         <p class="case-card__meta">Codefresh by Octopus Deploy &middot; 2024</p>
-        <span class="case-card__arrow">Read case study &rarr;</span>
-      </div>
-    </a>
-
-    <!-- Case study 4: CVE Sidecar -->
-    <a class="case-card" href="cve-sidecar/">
-      <div class="case-card__img" style="background: #0170CD; display: flex; align-items: center; justify-content: center;">
-        <img src="cve-sidecar/images/card-thumbnail.png" alt="CVE Sidecar — Prisma Cloud security panel" style="width: 80%; height: 80%; object-fit: contain;">
-      </div>
-      <div class="case-card__body">
-        <span class="case-card__tag">Security UX</span>
-        <h3 class="case-card__title">CVE Sidecar</h3>
-        <p class="case-card__meta">Palo Alto Networks · Prisma Cloud &middot; 2023</p>
         <span class="case-card__arrow">Read case study &rarr;</span>
       </div>
     </a>
@@ -544,6 +552,7 @@ footer {
       <div class="case-card__body">
         <span class="case-card__tag">UX &amp; UI Design</span>
         <h3 class="case-card__title">Purchase Pages Redesign</h3>
+        <p class="case-card__line">Atera's end-of-trial purchase pages, redesigned from data and user testing.</p>
         <p class="case-card__meta">Atera &middot; 2022</p>
         <span class="case-card__arrow">Read case study &rarr;</span>
       </div>
@@ -557,6 +566,7 @@ footer {
       <div class="case-card__body">
         <span class="case-card__tag">UX &amp; System Design</span>
         <h3 class="case-card__title">Network Discovery</h3>
+        <p class="case-card__line">An add-on that maps and monitors the networks IT technicians look after.</p>
         <p class="case-card__meta">Atera &middot; 2022–2023</p>
         <span class="case-card__arrow">Read case study &rarr;</span>
       </div>
@@ -588,7 +598,7 @@ footer {
 
 <!-- Footer -->
 <footer>
-  <span class="footer-copy">&copy; 2025 Shoham Samuel</span>
+  <span class="footer-copy">&copy; 2026 Shoham Samuel</span>
   <div class="footer-links">
     <a href="https://www.linkedin.com/in/shoham-samuel-product-designer/" target="_blank">LinkedIn</a>
     <a href="mailto:shohamsam@gmail.com">Email</a>
