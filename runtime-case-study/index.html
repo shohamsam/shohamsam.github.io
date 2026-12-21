@@ -82,9 +82,9 @@ a:hover { color: #0d3ea8; }
 .isum-wrap { max-width: 720px; width: 100%; margin: 0 auto; }
 .isum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 0 0 14px; }
 .isum-head .isum-meta { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; }
-.isum-list { margin: 0; padding: 0; list-style: none; counter-reset: isum; display: flex; flex-direction: column; gap: 10px; }
-.isum-list li { counter-increment: isum; display: grid; grid-template-columns: 22px minmax(0, 1fr); }
-.isum-list li::before { content: counter(isum); font-size: 13px; font-weight: 600; color: #6b7280; line-height: 1.6; padding-top: 2px; }
+.isum-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.isum-list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); }
+.isum-list li::before { content: "\2022"; color: #6b7280; }
 </style>
 </helmet>
 
@@ -122,8 +122,8 @@ a:hover { color: #0d3ea8; }
       <div class="isum-row"><dt>My role</dt><dd>Senior Product Designer, end to end, working with the lead front-end engineer.</dd></div>
       <div class="isum-row"><dt>Key decisions</dt><dd><ol class="isum-list">
         <li>Split the install into two phases: configure, then install.</li>
-        <li>Use a new engineering signal to detect when the install command runs, and show its progress live.</li>
-        <li>Add a stepper that shows the whole flow up front, so its length is never a surprise.</li>
+        <li>Detect when the install starts and show its progress live.</li>
+        <li>Add a stepper that shows the whole flow up front.</li>
       </ol></dd></div>
       <div class="isum-row"><dt>Outcome</dt><dd><strong>Installations went up 90%</strong> after release.</dd></div>
     </dl>
