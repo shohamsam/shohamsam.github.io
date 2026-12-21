@@ -77,8 +77,11 @@ a:hover { color: #0d3ea8; }
 .isum-row dd { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4550; text-wrap: pretty; }
 .isum-row dd strong { font-weight: 600; color: #0d1117; }
 @media (max-width: 600px) { .isum-row { grid-template-columns: 1fr; gap: 4px; } }
-.isum-section { padding: 80px 48px; border-bottom: 1px solid #e7e5e4; }
-@media (max-width: 760px) { .isum-section { padding: 48px 20px; } }
+.isum-section { padding: 0 48px 96px; border-bottom: 1px solid #e7e5e4; }
+@media (max-width: 760px) { .isum-section { padding: 0 20px 56px; } }
+.isum-wrap { max-width: 720px; width: 100%; margin: 0 auto; }
+.isum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 0 0 14px; }
+.isum-head .isum-meta { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; }
 </style>
 </helmet>
 
@@ -98,10 +101,8 @@ a:hover { color: #0d3ea8; }
 
 
   <sc-if value="{{ heroCentered }}" hint-placeholder-val="{{ false }}">
-    <div style="padding: 120px 48px 96px; border-bottom: 1px solid #e7e5e4; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center;">
-      <p style="margin: 0; font-size: 13px; font-weight: 500; color: #6b7280; letter-spacing: 0.04em;">Codefresh by Octopus Deploy &nbsp;·&nbsp; 2024–2025</p>
+    <div style="padding: 120px 48px 72px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center;">
       <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: 1.06; color: #0d1117; max-width: 860px; text-wrap: balance;">Redesigning a 7‑step DevOps flow and increasing installations by <em style="color: #15803d;">90%</em></h1>
-      <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3d4550; max-width: 560px;">This wasn't a visual overhaul. It was untangling a technically complex, multi-tool onboarding flow — and making it work for engineers who already know what they're doing.</p>
     </div>
   </sc-if>
 
@@ -110,14 +111,16 @@ a:hover { color: #0d3ea8; }
 
 <!-- ═══ In short ═══ -->
 <section id="in-short" class="isum-section" data-screen-label="In short">
+  <div class="isum-wrap">
+  <p class="isum-label isum-head"><span>In short</span><span class="isum-meta">Codefresh by Octopus Deploy · 2024–2025</span></p>
   <div class="isum">
-    <p class="isum-label">In short</p>
     <dl>
       <div class="isum-row"><dt>Problem</dt><dd>Codefresh was moving to self-service, but installing the Runtime meant a 7-step flow across four tools. Every failed installation was a customer who never activated.</dd></div>
       <div class="isum-row"><dt>My role</dt><dd>Senior Product Designer, end to end, working with the lead front-end engineer.</dd></div>
       <div class="isum-row"><dt>Key decision</dt><dd>Split the install into two phases, configure in Codefresh and run in the terminal, built on an engineering signal that detects when the command starts.</dd></div>
       <div class="isum-row"><dt>Outcome</dt><dd><strong>Installations went up 90%</strong> after release.</dd></div>
     </dl>
+  </div>
   </div>
 </section>
 

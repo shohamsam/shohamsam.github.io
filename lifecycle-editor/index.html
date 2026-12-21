@@ -397,7 +397,10 @@ h1, h2, h3 { color: var(--ink); }
 .isum-row dd { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4550; text-wrap: pretty; }
 .isum-row dd strong { font-weight: 600; color: #0d1117; }
 @media (max-width: 600px) { .isum-row { grid-template-columns: 1fr; gap: 4px; } }
-.isum-section { padding: 32px 24px 72px; }
+.isum-section { padding: 40px 24px 72px; }
+.isum-wrap { max-width: 720px; width: 100%; margin: 0 auto; }
+.isum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 0 0 14px; }
+.isum-head .isum-meta { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -415,7 +418,6 @@ h1, h2, h3 { color: var(--ink); }
 
 <!-- ── Hero ────────────────────────────────────────── -->
 <header class="hero">
-  <div class="hero-kicker">Lifecycle Editor Redesign · Octopus Deploy · 2026</div>
   <h1 class="hero-stat">
     Step one was <em>the hardest part.</em>
   </h1>
@@ -424,14 +426,16 @@ h1, h2, h3 { color: var(--ink); }
 
 <!-- ── In short ── -->
 <div class="isum-section">
+  <div class="isum-wrap">
+  <p class="isum-label isum-head"><span>In short</span><span class="isum-meta">Octopus Deploy · 2026</span></p>
   <div class="isum">
-    <p class="isum-label">In short</p>
     <dl>
       <div class="isum-row"><dt>Problem</dt><dd>Octopus was moving to self-service, and new users couldn't set up a lifecycle without help. An expert new hire failed twice, and 8 of 18 users were confused by the term.</dd></div>
       <div class="isum-row"><dt>My role</dt><dd>Senior Product Designer and solo design lead: research, design, prototyping and copy.</dd></div>
       <div class="isum-row"><dt>Key decision</dt><dd>Build two directions as working prototypes and test both in three days. The Kanban board won, because the layout is the pipeline.</dd></div>
       <div class="isum-row"><dt>Outcome</dt><dd><strong>Everything shipped</strong>, drag and drop included. Testers called it more intuitive and, unprompted, fun. It launched after I left, so I have no adoption numbers.</dd></div>
     </dl>
+  </div>
   </div>
 </div>
 
