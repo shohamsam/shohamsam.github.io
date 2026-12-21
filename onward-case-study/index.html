@@ -257,6 +257,9 @@
 .isum-row dd { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4550; text-wrap: pretty; }
 .isum-row dd strong { font-weight: 600; color: #0d1117; }
 @media (max-width: 600px) { .isum-row { grid-template-columns: 1fr; gap: 4px; } }
+.isum-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.isum-head .isum-meta { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 13px; }
+.isum--bare { margin: 24px 0 56px; }
 </style>
 </head>
 <body>
@@ -287,18 +290,13 @@
   </div>
 </header>
 
-<div class="hero-meta">
-  <div class="meta-item"><span class="meta-label">Product</span><span class="meta-value">Onward, a personal project</span></div>
-  <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Product designer, PM, AI builder, design system owner</span></div>
-  <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Me and six AI agents</span></div>
-  <div class="meta-item"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
-</div>
 
 <main class="content">
 
   <section class="section">
-  <div class="isum">
-    <p class="isum-label">In short</p>
+    <p class="section-label isum-head"><span>In short</span><span class="isum-meta">Personal project · 2026</span></p>
+    <h2>I designed and decided. Agents built.</h2>
+    <div class="isum isum--bare">
     <dl>
       <div class="isum-row"><dt>Problem</dt><dd>I needed a job tracker for my own search. My first AI-built screens drifted into two half-built visual directions, and more feedback didn't fix it.</dd></div>
       <div class="isum-row"><dt>My role</dt><dd>Product designer, PM, AI builder and design system owner, with six AI agents doing the building.</dd></div>
@@ -306,12 +304,6 @@
       <div class="isum-row"><dt>Outcome</dt><dd>A working mobile app anyone can open: <strong>49 components, 0 hardcoded colors, 2,368 automated tests passing.</strong></dd></div>
     </dl>
   </div>
-  </section>
-
-  <section class="section">
-    <h2>I designed and decided. Agents built.</h2>
-    <p>I needed a job tracker for my own search, so I built one and ran it like a product. I wrote the spec, drew the design system by hand, and made every product and design decision.</p>
-    <p>AI agents proposed, built and checked the work. That only held together once the design system was something they could read instead of guess.</p>
     <figure class="shiftmap">
       <svg viewBox="0 0 740 292" role="img" aria-labelledby="sm-t sm-d">
         <title id="sm-t">How the work moved from Figma to Claude Code</title>
