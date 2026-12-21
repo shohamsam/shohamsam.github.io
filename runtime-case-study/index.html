@@ -67,6 +67,18 @@ a:hover { color: #0d3ea8; }
   .csv-errs { margin-top: 0; }
   .csv-err { transform: none !important; }
 }
+
+/* In short: four-line summary at the top of each case study */
+.isum { max-width: 720px; width: 100%; margin: 0 auto; text-align: left; border-top: 1px solid #0d1117; }
+.isum-label { margin: 0; padding: 14px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; }
+.isum dl { margin: 0; }
+.isum-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+.isum-row dt { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: #0d1117; }
+.isum-row dd { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4550; text-wrap: pretty; }
+.isum-row dd strong { font-weight: 600; color: #0d1117; }
+@media (max-width: 600px) { .isum-row { grid-template-columns: 1fr; gap: 4px; } }
+.isum-section { padding: 80px 48px; border-bottom: 1px solid #e7e5e4; }
+@media (max-width: 760px) { .isum-section { padding: 48px 20px; } }
 </style>
 </helmet>
 
@@ -100,6 +112,19 @@ a:hover { color: #0d3ea8; }
 
 
 </header>
+
+<!-- ═══ In short ═══ -->
+<section id="in-short" class="isum-section" data-screen-label="In short">
+  <div class="isum">
+    <p class="isum-label">In short</p>
+    <dl>
+      <div class="isum-row"><dt>Problem</dt><dd>Codefresh was moving to self-service, but installing the Runtime meant a 7-step flow across four tools. Every failed installation was a customer who never activated.</dd></div>
+      <div class="isum-row"><dt>My role</dt><dd>Senior Product Designer, end to end, working with the lead front-end engineer.</dd></div>
+      <div class="isum-row"><dt>Key decision</dt><dd>Split the install into two phases, configure in Codefresh and run in the terminal, built on an engineering signal that detects when the command starts.</dd></div>
+      <div class="isum-row"><dt>Outcome</dt><dd><strong>Installations went up 90%</strong> after release.</dd></div>
+    </dl>
+  </div>
+</section>
 
 <!-- ═══ Flow in motion ═══ -->
 <section id="fixes" data-screen-label="The flow in motion" style="padding: 88px 48px 104px; border-bottom: 1px solid #e7e5e4; display: flex; flex-direction: column; align-items: center; gap: 14px;">

@@ -387,6 +387,17 @@ h1, h2, h3 { color: var(--ink); }
   .pair-3-2, .pair-2-3 { grid-template-columns: 1fr; }
   .nav-links { display: none; }
 }
+
+/* In short: four-line summary at the top of each case study */
+.isum { max-width: 720px; width: 100%; margin: 0 auto; text-align: left; border-top: 1px solid #0d1117; }
+.isum-label { margin: 0; padding: 14px 0 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; }
+.isum dl { margin: 0; }
+.isum-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+.isum-row dt { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: #0d1117; }
+.isum-row dd { margin: 0; font-size: 16px; line-height: 1.6; color: #3d4550; text-wrap: pretty; }
+.isum-row dd strong { font-weight: 600; color: #0d1117; }
+@media (max-width: 600px) { .isum-row { grid-template-columns: 1fr; gap: 4px; } }
+.isum-section { padding: 0 24px 72px; }
 </style>
 </head>
 <body>
@@ -416,6 +427,19 @@ h1, h2, h3 { color: var(--ink); }
     <span>2026</span>
   </div>
 </header>
+
+<!-- ── In short ── -->
+<div class="isum-section">
+  <div class="isum">
+    <p class="isum-label">In short</p>
+    <dl>
+      <div class="isum-row"><dt>Problem</dt><dd>Octopus was moving to self-service, and new users couldn't set up a lifecycle without help. An expert new hire failed twice, and 8 of 18 users were confused by the term.</dd></div>
+      <div class="isum-row"><dt>My role</dt><dd>Senior Product Designer and solo design lead: research, design, prototyping and copy.</dd></div>
+      <div class="isum-row"><dt>Key decision</dt><dd>Build two directions as working prototypes and test both in three days. The Kanban board won, because the layout is the pipeline.</dd></div>
+      <div class="isum-row"><dt>Outcome</dt><dd><strong>Everything shipped</strong>, drag and drop included. Testers called it more intuitive and, unprompted, fun. It launched after I left, so I have no adoption numbers.</dd></div>
+    </dl>
+  </div>
+</div>
 
 <!-- ── Hero image (hvRail, used by the videos below, is defined here) ── -->
 <section class="s" style="padding-top: 0; padding-bottom: 72px;">
