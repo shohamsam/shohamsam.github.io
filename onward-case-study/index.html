@@ -26,10 +26,10 @@
   .nav-links { display: flex; gap: 28px; list-style: none; }
   .nav-links a { font-size: 13px; line-height: 60px; color: var(--ink-3); white-space: nowrap; display: block; }
   .nav-links a:hover { color: var(--ink); }
-  .nav-name { font-size: 14px; font-weight: 600; }
+  .nav-name { font-size: 14px; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
 
   /* Hero */
-  .hero { margin-top: 60px; background: linear-gradient(171deg, #4b45c6 0%, #5f5bd8 72%, #c9c8f5 100%); min-height: 560px; display: flex; align-items: center; padding: 80px 120px; position: relative; overflow: hidden; }
+  .hero { margin-top: 60px; background: linear-gradient(171deg, #4b45c6 0%, #5f5bd8 72%, #c9c8f5 100%); min-height: 620px; display: flex; align-items: center; padding: 80px 120px; position: relative; overflow: hidden; }
   .hero-text { flex: 0 0 500px; position: relative; z-index: 2; }
   .hero-mark { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 32px; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
   .hero-title { font-family: var(--f-serif); font-size: clamp(38px, 4.4vw, 60px); color: #fff; line-height: 1.1; font-weight: 400; margin-bottom: 16px; }
@@ -37,9 +37,12 @@
   .hero-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; margin-top: 36px; border-radius: 99px; background: #fff; color: #3a349f; font-size: 17px; font-weight: 600; box-shadow: 0 10px 28px -8px rgba(20,16,80,.5); transition: transform .2s; }
   .hero-cta:hover { transform: translateY(-2px); }
   .hero-cta:focus-visible { outline-color: #fff; border-radius: 99px; }
-  .hero-phones { position: absolute; right: 6%; top: 56px; display: flex; gap: 28px; align-items: flex-start; }
-  .hero-phones .phone { width: 236px; }
-  .hero-phones .phone:nth-child(2) { margin-top: 64px; }
+  /* Hero phones: the stack in front, the dashboard behind it at an angle, both clear of the hero's edges */
+  .hero-phones { position: absolute; right: 6%; top: 50%; width: 430px; height: 500px; transform: translateY(-50%); }
+  .hero-phones .phone { position: absolute; width: 214px; aspect-ratio: auto; padding-top: 16px; background: #f5f7fb; }
+  .hero-phones .phone img { height: auto; display: block; }
+  .hero-phones .phone:nth-child(1) { left: 0; bottom: 0; z-index: 2; transform: rotate(-5deg); box-shadow: 0 28px 56px -20px rgba(13,17,23,.55); }
+  .hero-phones .phone:nth-child(2) { right: 0; top: 0; transform: rotate(6deg); }
   .hero-meta { padding: 32px 120px; display: flex; flex-wrap: wrap; gap: 32px 48px; border-bottom: 1px solid var(--rule); }
   .meta-item { display: flex; flex-direction: column; gap: 4px; }
   .meta-label, .section-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
@@ -217,7 +220,7 @@
     .stages { grid-template-columns: repeat(3, minmax(0,1fr)); }
     .steps { grid-template-columns: 1fr 1fr; }
     .hero { padding: 64px 40px; } .hero-meta { padding: 32px 40px; }
-    .hero-text { flex-basis: 400px; } .hero-phones { right: -40px; } .hero-phones .phone { width: 200px; }
+    .hero-text { flex-basis: 400px; } .hero-phones { right: 2%; width: 340px; height: 460px; } .hero-phones .phone { width: 192px; }
   }
   @media (max-width: 768px) {
     nav { padding: 0 24px; gap: 24px; }
@@ -228,8 +231,8 @@
     .sm-a, .sm-b { font-size: 30px; } .sm-cap { font-size: 24px; } .sm-sub { display: none; }
     .hero { flex-direction: column; align-items: flex-start; padding: 48px 24px 0; gap: 40px; min-height: 0; }
     .hero-text { flex: none; width: 100%; }
-    .hero-phones { position: static; align-self: center; gap: 16px; height: 300px; overflow: hidden; }
-    .hero-phones .phone { width: min(150px, 41vw); flex: none; } .hero-phones .phone:nth-child(2) { margin-top: 24px; }
+    .hero-phones { position: relative; top: auto; right: auto; transform: none; align-self: center; width: 280px; height: 360px; margin-bottom: 48px; }
+    .hero-phones .phone { width: 150px; padding-top: 12px; }
     .hero-meta { padding: 28px 24px; } .content { padding: 56px 24px; }
     .wide > .phones, .phones { --n: 2 !important; gap: 20px 14px; }
     .phone { border-width: 5px; border-radius: 26px; }
