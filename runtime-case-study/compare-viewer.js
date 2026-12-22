@@ -27,7 +27,7 @@
         {
           side: 'before',
           label: 'Before',
-          src: 'assets/crop/config-merged-before.png',
+          src: 'assets/crop/config-merged-before.webp',
           alt: 'Before: configuration and terminal command merged in one drawer',
           heading: 'What users were asking',
           notes: [
@@ -54,7 +54,7 @@
         {
           side: 'after',
           label: 'After \u00b7 Run',
-          src: 'assets/Run Runtime Installation.png',
+          src: 'assets/Run Runtime Installation.webp',
           alt: 'After, step 2: Run is its own phase',
           heading: 'What changed: Run',
           notes: [
